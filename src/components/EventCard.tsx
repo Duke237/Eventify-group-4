@@ -2,6 +2,7 @@ import { format } from "date-fns";
 import { MapPin, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Tables } from "@/integrations/supabase/types";
+import { CategoryIcon } from "@/lib/categoryIcons";
 
 interface EventCardProps {
   event: Tables<"events"> & { categories?: { name: string; icon: string | null } | null };
@@ -19,8 +20,8 @@ const EventCard = ({ event }: EventCardProps) => {
         {event.image_url ? (
           <img src={event.image_url} alt={event.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-400" />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-ev-purple/30 to-ev-dark/30 flex items-center justify-center">
-            <span className="text-4xl">{event.categories?.icon || "🎉"}</span>
+          <div className="absolute inset-0 bg-gradient-to-br from-ev-purple/30 to-primary/30 flex items-center justify-center">
+            <CategoryIcon iconName={event.categories?.icon || null} className="w-12 h-12 text-primary-foreground/60" />
           </div>
         )}
         {event.categories && (

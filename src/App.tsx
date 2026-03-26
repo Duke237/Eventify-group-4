@@ -7,6 +7,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index.tsx";
 import InterestsPage from "./pages/InterestsPage.tsx";
 import EventDetail from "./pages/EventDetail.tsx";
+import DownloadApp from "./pages/DownloadApp.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/interests" element={<InterestsPage />} />
             <Route path="/event/:id" element={<EventDetail />} />
+            <Route path="/download/:platform" element={<DownloadApp />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
