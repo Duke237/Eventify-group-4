@@ -4,7 +4,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import type { Tables } from "@/integrations/supabase/types";
-import { Check } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
+import { CategoryIcon } from "@/lib/categoryIcons";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const InterestsPage = () => {
   const { user, refreshProfile } = useAuth();
@@ -53,54 +56,96 @@ const InterestsPage = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <div className="flex-1 flex flex-col items-center justify-center px-5 py-12">
-        <div className="max-w-2xl w-full text-center">
-          <h1 className="font-heading font-extrabold text-3xl md:text-4xl text-foreground mb-3">
-            What are you into? 🎯
-          </h1>
-          <p className="text-muted-foreground text-base mb-10 max-w-md mx-auto">
-            Select your interests so we can personalize your event feed.
-          </p>
+      <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-10">
-            {categories.map((cat) => (
+      {/* Hero banner */}
+      <div className="bg-primary px-5 md:px-16 py-10">
+        <h1 className="font-heading font-extrabold text-2xl md:text-3xl text-secondary mb-2">
+          Share your interests with us.
+        </h1>
+        <p className="text-primary-foreground/70 text-sm md:text-base max-w-lg">
+          Select your favorite categories so we can recommend the best events for you.
+        </p>
+      </div>
+
+      {/* Interests grid */}
+      <section className="flex-1 px-5 md:px-16 py-10">
+        <div className="space-y-8">
+          {categories.map((cat) => (
+            <div key={cat.id} className="space-y-3">
+              <div className="flex items-center gap-3">
+                <CategoryIcon iconName={cat.icon} className="w-5 h-5 text-ev-purple" />
+                <h2 className="font-heading font-bold text-base text-foreground">{cat.name}</h2>
+              </div>
+
               <button
-                key={cat.id}
                 onClick={() => toggle(cat.id)}
-                className={`relative flex flex-col items-center gap-3 p-5 rounded-xl border-2 transition-all duration-200 ${
+                className={`relative w-full rounded-xl overflow-hidden border-2 transition-all duration-200 group ${
                   selected.has(cat.id)
-                    ? "bg-secondary/20 border-secondary shadow-md scale-[1.03]"
-                    : "bg-card border-border hover:border-secondary/50 hover:shadow-sm"
+                    ? "border-secondary shadow-lg"
+                    : "border-border hover:border-secondary/40 hover:shadow-sm"
                 }`}
               >
-                {selected.has(cat.id) && (
-                  <div className="absolute top-2 right-2 w-5 h-5 bg-secondary rounded-full flex items-center justify-center">
-                    <Check className="w-3 h-3 text-secondary-foreground" />
-                  </div>
-                )}
-                <span className="text-3xl">{cat.icon}</span>
-                <span className="font-heading font-semibold text-sm text-card-foreground">{cat.name}</span>
-              </button>
-            ))}
-          </div>
+                {/* Image with overlay */}
+                <div className="h-[140px] sm:h-[160px] bg-muted overflow-hidden relative">
+                  {cat.image_url ? (
+                    <img
+                      src={cat.image_url}
+                      alt={cat.name}
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-gradient-to-br from-ev-purple/20 to-primary/20 flex items-center justify-center">
+                      <CategoryIcon iconName={cat.icon} className="w-12 h-12 text-muted-foreground/40" />
+                    </div>
+                  )}
 
-          <div className="flex gap-3 justify-center">
-            <button
-              onClick={() => navigate("/")}
-              className="px-8 py-3 rounded-lg border-2 border-border bg-transparent text-foreground font-heading font-bold text-base hover:bg-muted transition-colors"
-            >
-              Skip
-            </button>
-            <button
-              onClick={handleContinue}
-              disabled={loading || selected.size === 0}
-              className="px-8 py-3 rounded-lg bg-secondary text-secondary-foreground border-none font-heading font-bold text-base hover:brightness-95 transition-all disabled:opacity-50"
-            >
-              {loading ? "Saving..." : `Continue (${selected.size})`}
-            </button>
-          </div>
+                  {/* Selected checkmark */}
+                  {selected.has(cat.id) && (
+                    <div className="absolute top-3 right-3 w-7 h-7 bg-secondary rounded-full flex items-center justify-center shadow-md">
+                      <Check className="w-4 h-4 text-secondary-foreground" />
+                    </div>
+                  )}
+
+                  {/* Bottom label */}
+                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-foreground/70 to-transparent p-3 pt-8">
+                    <span className="text-card font-heading font-bold text-sm">{cat.name}</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+          ))}
         </div>
-      </div>
+
+        {/* Action buttons */}
+        <div className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-t py-4 mt-8 -mx-5 px-5 md:-mx-16 md:px-16 flex items-center justify-between gap-3">
+          <button
+            onClick={() => {
+              if (user) {
+                supabase.from("profiles").update({ interests_selected: true }).eq("user_id", user.id).then(() => {
+                  refreshProfile();
+                  navigate("/");
+                });
+              } else {
+                navigate("/");
+              }
+            }}
+            className="px-6 py-3 rounded-lg border-2 border-border bg-transparent text-foreground font-heading font-bold text-sm hover:bg-muted transition-colors"
+          >
+            Skip
+          </button>
+          <button
+            onClick={handleContinue}
+            disabled={loading || selected.size === 0}
+            className="flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground border-none font-heading font-bold text-sm hover:brightness-110 transition-all disabled:opacity-50"
+          >
+            {loading ? "Saving..." : `Continue (${selected.size})`}
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 };
