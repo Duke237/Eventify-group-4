@@ -47,6 +47,14 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        ev: {
+          yellow: "hsl(var(--ev-yellow))",
+          dark: "hsl(var(--ev-dark))",
+          purple: "hsl(var(--ev-purple))",
+          gray: "hsl(var(--ev-gray))",
+          lgray: "hsl(var(--ev-lgray))",
+          green: "hsl(var(--ev-green))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
