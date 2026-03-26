@@ -99,7 +99,7 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
               <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className={inputCls}>
                 <option value="">Select...</option>
                 {categories.map((c) => (
-                  <option key={c.id} value={c.id}>{c.icon} {c.name}</option>
+                  <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
               </select>
             </div>
