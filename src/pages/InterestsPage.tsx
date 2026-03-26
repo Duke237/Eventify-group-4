@@ -7,7 +7,6 @@ import type { Tables } from "@/integrations/supabase/types";
 import { Check, ArrowRight } from "lucide-react";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 const InterestsPage = () => {
   const { user, refreshProfile } = useAuth();
@@ -54,98 +53,86 @@ const InterestsPage = () => {
     navigate("/");
   };
 
+  const handleSkip = async () => {
+    if (user) {
+      await supabase.from("profiles").update({ interests_selected: true }).eq("user_id", user.id);
+      await refreshProfile();
+    }
+    navigate("/");
+  };
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
 
-      {/* Hero banner */}
-      <div className="bg-primary px-5 md:px-16 py-10">
-        <h1 className="font-heading font-extrabold text-2xl md:text-3xl text-secondary mb-2">
-          Share your interests with us.
+      {/* Header */}
+      <div className="bg-primary px-5 md:px-16 py-8 border-b-4 border-secondary">
+        <h1 className="font-heading font-extrabold text-xl md:text-2xl text-secondary mb-1">
+          Share your interests with us
         </h1>
-        <p className="text-primary-foreground/70 text-sm md:text-base max-w-lg">
-          Select your favorite categories so we can recommend the best events for you.
+        <p className="text-primary-foreground/60 text-sm">
+          Select categories you're interested in to get personalized recommendations.
         </p>
       </div>
 
-      {/* Interests grid */}
-      <section className="flex-1 px-5 md:px-16 py-10">
-        <div className="space-y-8">
-          {categories.map((cat) => (
-            <div key={cat.id} className="space-y-3">
-              <div className="flex items-center gap-3">
-                <CategoryIcon iconName={cat.icon} className="w-5 h-5 text-ev-purple" />
-                <h2 className="font-heading font-bold text-base text-foreground">{cat.name}</h2>
-              </div>
-
+      {/* List-style interests */}
+      <section className="flex-1 px-5 md:px-16 py-6 max-w-3xl w-full mx-auto">
+        <div className="divide-y divide-border">
+          {categories.map((cat) => {
+            const isSelected = selected.has(cat.id);
+            return (
               <button
+                key={cat.id}
                 onClick={() => toggle(cat.id)}
-                className={`relative w-full rounded-xl overflow-hidden border-2 transition-all duration-200 group ${
-                  selected.has(cat.id)
-                    ? "border-secondary shadow-lg"
-                    : "border-border hover:border-secondary/40 hover:shadow-sm"
+                className={`w-full flex items-center gap-4 py-4 px-3 text-left bg-transparent border-none transition-colors hover:bg-muted/50 group ${
+                  isSelected ? "bg-muted/30" : ""
                 }`}
               >
-                {/* Image with overlay */}
-                <div className="h-[140px] sm:h-[160px] bg-muted overflow-hidden relative">
-                  {cat.image_url ? (
-                    <img
-                      src={cat.image_url}
-                      alt={cat.name}
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-ev-purple/20 to-primary/20 flex items-center justify-center">
-                      <CategoryIcon iconName={cat.icon} className="w-12 h-12 text-muted-foreground/40" />
-                    </div>
-                  )}
+                {/* Icon */}
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
+                  isSelected ? "bg-ev-purple text-card" : "bg-muted text-muted-foreground"
+                }`}>
+                  <CategoryIcon iconName={cat.icon} className="w-5 h-5" />
+                </div>
 
-                  {/* Selected checkmark */}
-                  {selected.has(cat.id) && (
-                    <div className="absolute top-3 right-3 w-7 h-7 bg-secondary rounded-full flex items-center justify-center shadow-md">
-                      <Check className="w-4 h-4 text-secondary-foreground" />
-                    </div>
-                  )}
+                {/* Name */}
+                <span className={`font-heading font-semibold text-sm flex-1 ${
+                  isSelected ? "text-foreground" : "text-muted-foreground"
+                }`}>
+                  {cat.name}
+                </span>
 
-                  {/* Bottom label */}
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-foreground/70 to-transparent p-3 pt-8">
-                    <span className="text-card font-heading font-bold text-sm">{cat.name}</span>
-                  </div>
+                {/* Checkbox */}
+                <div className={`w-6 h-6 rounded-md border-2 flex items-center justify-center flex-shrink-0 transition-all ${
+                  isSelected
+                    ? "bg-secondary border-secondary"
+                    : "border-input bg-transparent group-hover:border-muted-foreground"
+                }`}>
+                  {isSelected && <Check className="w-4 h-4 text-secondary-foreground" />}
                 </div>
               </button>
-            </div>
-          ))}
-        </div>
-
-        {/* Action buttons */}
-        <div className="sticky bottom-0 bg-background/95 backdrop-blur-sm border-t py-4 mt-8 -mx-5 px-5 md:-mx-16 md:px-16 flex items-center justify-between gap-3">
-          <button
-            onClick={() => {
-              if (user) {
-                supabase.from("profiles").update({ interests_selected: true }).eq("user_id", user.id).then(() => {
-                  refreshProfile();
-                  navigate("/");
-                });
-              } else {
-                navigate("/");
-              }
-            }}
-            className="px-6 py-3 rounded-lg border-2 border-border bg-transparent text-foreground font-heading font-bold text-sm hover:bg-muted transition-colors"
-          >
-            Skip
-          </button>
-          <button
-            onClick={handleContinue}
-            disabled={loading || selected.size === 0}
-            className="flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground border-none font-heading font-bold text-sm hover:brightness-110 transition-all disabled:opacity-50"
-          >
-            {loading ? "Saving..." : `Continue (${selected.size})`}
-            <ArrowRight className="w-4 h-4" />
-          </button>
+            );
+          })}
         </div>
       </section>
 
-      <Footer />
+      {/* Sticky bottom bar */}
+      <div className="sticky bottom-0 bg-card border-t border-border py-4 px-5 md:px-16 flex items-center justify-between gap-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+        <button
+          onClick={handleSkip}
+          className="px-6 py-3 rounded-lg border-2 border-border bg-transparent text-foreground font-heading font-bold text-sm hover:bg-muted transition-colors"
+        >
+          Skip
+        </button>
+        <button
+          onClick={handleContinue}
+          disabled={loading || selected.size === 0}
+          className="flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-secondary border-none font-heading font-bold text-sm hover:brightness-110 transition-all disabled:opacity-50"
+        >
+          {loading ? "Saving..." : `Continue (${selected.size})`}
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
     </div>
   );
 };
