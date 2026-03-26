@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
 import { Plus, User, LogOut, Menu, X } from "lucide-react";
+import eventifyLogo from "@/assets/eventify-logo.png";
 
 interface NavbarProps {
   onOpenAuth: (mode: "login" | "signup") => void;
@@ -22,8 +23,8 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
 
   return (
     <nav className="sticky top-0 z-50 bg-primary h-[72px] flex items-center px-4 md:px-10 gap-2">
-      <Link to="/" className="flex items-center gap-2 mr-auto">
-        <span className="font-display text-secondary text-[28px] leading-none">Eventify</span>
+      <Link to="/" className="flex items-center mr-auto">
+        <img src={eventifyLogo} alt="Eventify" className="h-8 md:h-9 w-auto object-contain" />
       </Link>
 
       {/* Desktop nav */}

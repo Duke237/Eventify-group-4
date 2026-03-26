@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Smartphone } from "lucide-react";
+import eventifyLogo from "@/assets/eventify-logo.png";
 
 const Footer = () => (
   <footer className="bg-primary py-10 px-5 md:px-16">
@@ -42,7 +43,7 @@ const Footer = () => (
 
     {/* Bottom bar */}
     <div className="flex items-center justify-between flex-wrap gap-4">
-      <span className="font-display text-secondary text-2xl">Eventify</span>
+      <img src={eventifyLogo} alt="Eventify" className="h-7 w-auto object-contain" />
       <p className="text-primary-foreground/50 text-sm">© {new Date().getFullYear()} Eventify. All rights reserved.</p>
     </div>
   </footer>
