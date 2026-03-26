@@ -1,3 +1,4 @@
-# Welcome to your Lovable project
+# Welcome to eventify build by hance still under construction
 
-TODO: Document your project here
+This is a private project be sure to not disclouse this to any one 
+okay i will be working now!
