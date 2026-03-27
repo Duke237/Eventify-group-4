@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { X, Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { lovable } from "@/integrations/lovable/index";
 import eventifyLogo from "@/assets/eventify-logo.png";
 
 interface AuthModalProps {
