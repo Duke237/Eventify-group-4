@@ -172,6 +172,25 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
               </div>
             </div>
 
+            {mode === "login" && (
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!email) { setError("Enter your email first"); return; }
+                  setLoading(true);
+                  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                    redirectTo: `${window.location.origin}/reset-password`,
+                  });
+                  setLoading(false);
+                  if (error) { setError(error.message); return; }
+                  toast({ title: "Reset link sent!", description: "Check your email for the password reset link." });
+                }}
+                className="text-sm text-primary font-semibold bg-transparent border-none cursor-pointer self-end hover:underline"
+              >
+                Forgot Password?
+              </button>
+            )}
+
             {error && <p className="text-destructive text-sm font-semibold">{error}</p>}
 
             <button

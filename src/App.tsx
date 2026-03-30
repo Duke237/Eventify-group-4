@@ -8,6 +8,7 @@ import Index from "./pages/Index.tsx";
 import InterestsPage from "./pages/InterestsPage.tsx";
 import EventDetail from "./pages/EventDetail.tsx";
 import DownloadApp from "./pages/DownloadApp.tsx";
+import ResetPassword from "./pages/ResetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
             <Route path="/interests" element={<InterestsPage />} />
             <Route path="/event/:id" element={<EventDetail />} />
             <Route path="/download/:platform" element={<DownloadApp />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
