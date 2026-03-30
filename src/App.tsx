@@ -8,6 +8,7 @@ import Index from "./pages/Index.tsx";
 import InterestsPage from "./pages/InterestsPage.tsx";
 import EventDetail from "./pages/EventDetail.tsx";
 import DownloadApp from "./pages/DownloadApp.tsx";
+import ResetPassword from "./pages/ResetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
