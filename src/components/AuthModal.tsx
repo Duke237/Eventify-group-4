@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { X, Eye, EyeOff } from "lucide-react";
+import { X, Eye, EyeOff, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import eventifyLogo from "@/assets/eventify-logo.png";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -13,8 +12,6 @@ interface AuthModalProps {
   onClose: () => void;
   onSwitchMode: (mode: "login" | "signup") => void;
 }
-
-type ForgotStep = "idle" | "enterEmail" | "enterCode" | "newPassword";
 
 const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
   const { signUp, signIn } = useAuth();
@@ -25,22 +22,16 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  // Forgot password OTP state
-  const [forgotStep, setForgotStep] = useState<ForgotStep>("idle");
+  const [forgotMode, setForgotMode] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
-  const [otpCode, setOtpCode] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [resetSent, setResetSent] = useState(false);
 
   if (!isOpen) return null;
 
   const resetForgotState = () => {
-    setForgotStep("idle");
+    setForgotMode(false);
     setResetEmail("");
-    setOtpCode("");
-    setNewPassword("");
-    setConfirmPassword("");
+    setResetSent(false);
     setError("");
   };
 
@@ -66,42 +57,21 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
     }
   };
 
-  const handleSendOtp = async () => {
+  const handleSendResetLink = async () => {
     if (!resetEmail) { setError("Enter your email"); return; }
     setError("");
     setLoading(true);
-    const { error } = await supabase.auth.signInWithOtp({ email: resetEmail });
+    const { error } = await supabase.auth.resetPasswordForEmail(resetEmail, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
     setLoading(false);
     if (error) { setError(error.message); return; }
-    toast({ title: "Code sent!", description: "Check your email for a 6-digit verification code." });
-    setForgotStep("enterCode");
-  };
-
-  const handleVerifyOtp = async () => {
-    if (otpCode.length !== 6) { setError("Enter the full 6-digit code"); return; }
-    setError("");
-    setLoading(true);
-    const { error } = await supabase.auth.verifyOtp({ email: resetEmail, token: otpCode, type: "email" });
-    setLoading(false);
-    if (error) { setError(error.message); return; }
-    setForgotStep("newPassword");
-  };
-
-  const handleResetPassword = async () => {
-    if (newPassword.length < 6) { setError("Password must be at least 6 characters"); return; }
-    if (newPassword !== confirmPassword) { setError("Passwords don't match"); return; }
-    setError("");
-    setLoading(true);
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
-    setLoading(false);
-    if (error) { setError(error.message); return; }
-    toast({ title: "Password updated!", description: "You can now log in with your new password." });
-    await supabase.auth.signOut();
-    resetForgotState();
+    setResetSent(true);
+    toast({ title: "Reset link sent!", description: "Check your email for a password reset link." });
   };
 
   // Forgot password flow UI
-  if (forgotStep !== "idle") {
+  if (forgotMode) {
     return (
       <div className="fixed inset-0 z-[1000] bg-foreground/60 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => { resetForgotState(); onClose(); }}>
         <div className="w-full max-w-md bg-card rounded-2xl shadow-2xl p-8" onClick={(e) => e.stopPropagation()}>
@@ -112,10 +82,10 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
             </button>
           </div>
 
-          {forgotStep === "enterEmail" && (
+          {!resetSent ? (
             <>
               <h2 className="font-heading font-bold text-xl text-card-foreground mb-2">Forgot Password</h2>
-              <p className="text-muted-foreground text-sm mb-5">Enter your email and we'll send you a verification code.</p>
+              <p className="text-muted-foreground text-sm mb-5">Enter your email and we'll send you a link to reset your password.</p>
               <div className="flex flex-col gap-3">
                 <input
                   type="email"
@@ -127,85 +97,40 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
                 />
                 {error && <p className="text-destructive text-sm font-semibold">{error}</p>}
                 <button
-                  onClick={handleSendOtp}
+                  onClick={handleSendResetLink}
                   disabled={loading}
                   className="w-full h-12 bg-primary text-secondary rounded-lg font-heading font-bold hover:brightness-110 transition-all disabled:opacity-50"
                 >
-                  {loading ? "Sending..." : "Send Code"}
+                  {loading ? "Sending..." : "Send Reset Link"}
                 </button>
                 <button onClick={resetForgotState} className="text-sm text-muted-foreground bg-transparent border-none cursor-pointer hover:underline">
                   Back to Login
                 </button>
               </div>
             </>
-          )}
-
-          {forgotStep === "enterCode" && (
-            <>
-              <h2 className="font-heading font-bold text-xl text-card-foreground mb-2">Enter Verification Code</h2>
-              <p className="text-muted-foreground text-sm mb-5">We sent a 6-digit code to <span className="font-semibold text-foreground">{resetEmail}</span></p>
-              <div className="flex flex-col gap-4 items-center">
-                <InputOTP maxLength={6} value={otpCode} onChange={setOtpCode}>
-                  <InputOTPGroup>
-                    <InputOTPSlot index={0} />
-                    <InputOTPSlot index={1} />
-                    <InputOTPSlot index={2} />
-                    <InputOTPSlot index={3} />
-                    <InputOTPSlot index={4} />
-                    <InputOTPSlot index={5} />
-                  </InputOTPGroup>
-                </InputOTP>
-                {error && <p className="text-destructive text-sm font-semibold">{error}</p>}
-                <button
-                  onClick={handleVerifyOtp}
-                  disabled={loading || otpCode.length !== 6}
-                  className="w-full h-12 bg-primary text-secondary rounded-lg font-heading font-bold hover:brightness-110 transition-all disabled:opacity-50"
-                >
-                  {loading ? "Verifying..." : "Verify Code"}
-                </button>
-                <button onClick={handleSendOtp} disabled={loading} className="text-sm text-primary bg-transparent border-none cursor-pointer hover:underline font-semibold">
-                  Resend Code
-                </button>
+          ) : (
+            <div className="flex flex-col items-center text-center gap-4">
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                <Mail className="w-8 h-8 text-primary" />
               </div>
-            </>
-          )}
-
-          {forgotStep === "newPassword" && (
-            <>
-              <h2 className="font-heading font-bold text-xl text-card-foreground mb-2">Set New Password</h2>
-              <p className="text-muted-foreground text-sm mb-5">Create a new password for your account.</p>
-              <div className="flex flex-col gap-3">
-                <div className="relative">
-                  <input
-                    type={showPw ? "text" : "password"}
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="New password"
-                    className="w-full h-12 border-[1.5px] border-input rounded-lg px-4 pr-12 text-sm text-foreground outline-none focus:border-ring transition-colors bg-transparent"
-                    minLength={6}
-                  />
-                  <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-none text-muted-foreground hover:text-foreground">
-                    {showPw ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
-                </div>
-                <input
-                  type={showPw ? "text" : "password"}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Confirm new password"
-                  className="w-full h-12 border-[1.5px] border-input rounded-lg px-4 text-sm text-foreground outline-none focus:border-ring transition-colors bg-transparent"
-                  minLength={6}
-                />
-                {error && <p className="text-destructive text-sm font-semibold">{error}</p>}
-                <button
-                  onClick={handleResetPassword}
-                  disabled={loading}
-                  className="w-full h-12 bg-primary text-secondary rounded-lg font-heading font-bold hover:brightness-110 transition-all disabled:opacity-50"
-                >
-                  {loading ? "Updating..." : "Update Password"}
-                </button>
-              </div>
-            </>
+              <h2 className="font-heading font-bold text-xl text-card-foreground">Check Your Email</h2>
+              <p className="text-muted-foreground text-sm">
+                We sent a password reset link to <span className="font-semibold text-foreground">{resetEmail}</span>. Click the link in the email to set a new password.
+              </p>
+              <button
+                onClick={handleSendResetLink}
+                disabled={loading}
+                className="text-sm text-primary bg-transparent border-none cursor-pointer hover:underline font-semibold"
+              >
+                {loading ? "Resending..." : "Resend Link"}
+              </button>
+              <button
+                onClick={resetForgotState}
+                className="w-full h-12 bg-primary text-secondary rounded-lg font-heading font-bold hover:brightness-110 transition-all"
+              >
+                Back to Login
+              </button>
+            </div>
           )}
         </div>
       </div>
@@ -247,7 +172,7 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
             <button
               type="button"
               onClick={async () => {
-                const result = await lovable.auth.signInWithOAuth("google", {
+                const result = await lovable.auth.signInWithOAuth("google" as any, {
                   redirect_uri: window.location.origin,
                 });
                 if (result && "error" in result && result.error) {
@@ -267,7 +192,7 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
             <button
               type="button"
               onClick={async () => {
-                const result = await lovable.auth.signInWithOAuth("apple", {
+                const result = await lovable.auth.signInWithOAuth("apple" as any, {
                   redirect_uri: window.location.origin,
                 });
                 if (result && "error" in result && result.error) {
@@ -340,7 +265,7 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
             {mode === "login" && (
               <button
                 type="button"
-                onClick={() => { setForgotStep("enterEmail"); setResetEmail(email); setError(""); }}
+                onClick={() => { setForgotMode(true); setResetEmail(email); setError(""); }}
                 className="text-sm text-primary font-semibold bg-transparent border-none cursor-pointer self-end hover:underline"
               >
                 Forgot Password?
