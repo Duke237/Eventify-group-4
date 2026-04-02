@@ -10,7 +10,7 @@ import EventCard from "@/components/EventCard";
 import AuthModal from "@/components/AuthModal";
 import CreateEventModal from "@/components/CreateEventModal";
 import Footer from "@/components/Footer";
-import { Plus } from "lucide-react";
+import { Plus, Calendar } from "lucide-react";
 
 type EventWithCategory = Tables<"events"> & { categories: { name: string; icon: string | null } | null };
 
@@ -109,7 +109,7 @@ const Index = () => {
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-5xl mb-4">🎉</p>
+            <Calendar className="w-14 h-14 text-muted-foreground/40 mx-auto mb-4" />
             <h3 className="font-heading font-bold text-xl text-foreground mb-2">No events yet</h3>
             <p className="text-muted-foreground mb-6">Be the first to create an event!</p>
             <button
