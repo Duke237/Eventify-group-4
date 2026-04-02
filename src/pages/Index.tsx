@@ -10,7 +10,7 @@ import EventCard from "@/components/EventCard";
 import AuthModal from "@/components/AuthModal";
 import CreateEventModal from "@/components/CreateEventModal";
 import Footer from "@/components/Footer";
-import { Plus } from "lucide-react";
+import { Plus, Calendar } from "lucide-react";
 
 type EventWithCategory = Tables<"events"> & { categories: { name: string; icon: string | null } | null };
 
