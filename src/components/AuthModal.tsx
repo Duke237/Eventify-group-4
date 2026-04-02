@@ -201,8 +201,8 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
           {forgotStep === "newPassword" && (
             <div className="flex flex-col gap-4">
               <div className="flex flex-col items-center gap-2 mb-2">
-                <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
-                  <ShieldCheck className="w-8 h-8 text-green-600" />
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
+                  <ShieldCheck className="w-8 h-8 text-primary" />
                 </div>
                 <h2 className="font-heading font-bold text-xl text-card-foreground">Set New Password</h2>
                 <p className="text-muted-foreground text-sm text-center">Code verified! Create your new password below.</p>
