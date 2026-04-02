@@ -113,7 +113,7 @@ const EventDetail = () => {
                 </span>
               )}
               {event.is_free && (
-                <span className="inline-flex items-center bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">
+                <span className="inline-flex items-center bg-accent/20 text-accent-foreground text-xs font-bold px-3 py-1 rounded-full">
                   Free Event
                 </span>
               )}
