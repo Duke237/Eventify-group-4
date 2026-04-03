@@ -60,6 +60,15 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
       } else {
         await signIn(email, password);
         toast({ title: "Welcome back!" });
+        // Check if this user is admin and redirect
+        const { data: roleData } = await supabase
+          .from("user_roles")
+          .select("role")
+          .eq("role", "admin")
+          .maybeSingle();
+        if (roleData) {
+          navigate("/admin");
+        }
       }
       onClose();
       setFullName(""); setEmail(""); setPassword("");
