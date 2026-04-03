@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { X, Eye, EyeOff, Mail, ArrowLeft, ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -19,6 +20,7 @@ type ForgotStep = "email" | "code" | "newPassword";
 const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
   const { signUp, signIn } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -58,6 +60,15 @@ const AuthModal = ({ isOpen, mode, onClose, onSwitchMode }: AuthModalProps) => {
       } else {
         await signIn(email, password);
         toast({ title: "Welcome back!" });
+        // Check if this user is admin and redirect
+        const { data: roleData } = await supabase
+          .from("user_roles")
+          .select("role")
+          .eq("role", "admin")
+          .maybeSingle();
+        if (roleData) {
+          navigate("/admin");
+        }
       }
       onClose();
       setFullName(""); setEmail(""); setPassword("");
