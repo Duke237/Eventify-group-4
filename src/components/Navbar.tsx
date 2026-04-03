@@ -63,6 +63,16 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
                   {profile?.full_name || "User"}
                 </div>
                 <div className="h-px bg-border mx-0 my-1" />
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setProfileDd(false)}
+                    className="flex items-center gap-2 w-full px-4 py-2.5 text-sm font-heading font-medium text-card-foreground hover:bg-muted transition-colors"
+                  >
+                    <Shield className="w-4 h-4 text-muted-foreground" />
+                    Admin Panel
+                  </Link>
+                )}
                 <button
                   onClick={handleSignOut}
                   className="flex items-center gap-2 w-full px-4 py-2.5 text-sm font-heading font-medium text-card-foreground hover:bg-muted transition-colors"
