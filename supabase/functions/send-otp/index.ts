@@ -1,5 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.100.0";
-import { corsHeaders } from "https://esm.sh/@supabase/supabase-js@2.100.0/cors";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -23,14 +27,11 @@ Deno.serve(async (req) => {
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     if (action === "send") {
-      // Generate 6-digit code
       const code = Math.floor(100000 + Math.random() * 900000).toString();
-      const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString(); // 10 min
+      const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
 
-      // Delete old codes for this email
       await supabase.from("password_reset_otps").delete().eq("email", email.toLowerCase());
 
-      // Store new code
       const { error: insertErr } = await supabase.from("password_reset_otps").insert({
         email: email.toLowerCase(),
         code,
@@ -45,7 +46,6 @@ Deno.serve(async (req) => {
         });
       }
 
-      // Send email via Resend
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -88,14 +88,6 @@ Deno.serve(async (req) => {
       }
 
       return new Response(JSON.stringify({ success: true }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-
-    } else if (action === "verify") {
-      const { code } = await req.json();
-      // We already destructured, need to re-parse
-      return new Response(JSON.stringify({ error: "Use verify endpoint correctly" }), {
-        status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

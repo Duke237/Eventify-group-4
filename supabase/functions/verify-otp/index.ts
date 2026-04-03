@@ -1,5 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.100.0";
-import { corsHeaders } from "https://esm.sh/@supabase/supabase-js@2.100.0/cors";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -28,7 +32,6 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-    // Find valid OTP
     const { data: otpRecord, error: findErr } = await supabase
       .from("password_reset_otps")
       .select("*")
@@ -45,10 +48,8 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Mark OTP as used
     await supabase.from("password_reset_otps").update({ used: true }).eq("id", otpRecord.id);
 
-    // Find user by email using admin API
     const { data: userData, error: userErr } = await supabase.auth.admin.listUsers();
     
     if (userErr) {
@@ -68,7 +69,6 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Update password
     const { error: updateErr } = await supabase.auth.admin.updateUserById(user.id, {
       password: newPassword,
     });
@@ -81,7 +81,6 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Clean up old OTPs
     await supabase.from("password_reset_otps").delete().eq("email", email.toLowerCase());
 
     return new Response(JSON.stringify({ success: true }), {
