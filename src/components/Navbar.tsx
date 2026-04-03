@@ -12,6 +12,7 @@ interface NavbarProps {
 
 const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
   const { user, profile, signOut } = useAuth();
+  const { isAdmin } = useAdminCheck();
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileDd, setProfileDd] = useState(false);
   const navigate = useNavigate();
