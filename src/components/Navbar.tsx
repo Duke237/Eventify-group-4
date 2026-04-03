@@ -120,6 +120,11 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
               <button onClick={() => { onCreateEvent(); setMenuOpen(false); }} className="text-left text-primary-foreground/85 font-heading text-base font-medium py-3 border-b border-primary-foreground/5 bg-transparent border-x-0 border-t-0">
                 Create Event
               </button>
+              {isAdmin && (
+                <Link to="/admin" className="text-primary-foreground/85 font-heading text-base font-medium py-3 border-b border-primary-foreground/5 flex items-center gap-2" onClick={() => setMenuOpen(false)}>
+                  <Shield className="w-4 h-4" /> Admin Panel
+                </Link>
+              )}
               <button onClick={() => { handleSignOut(); setMenuOpen(false); }} className="text-left text-primary-foreground/85 font-heading text-base font-medium py-3 bg-transparent border-none">
                 Sign Out
               </button>
