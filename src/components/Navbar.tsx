@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { Link, useNavigate } from "react-router-dom";
-import { Plus, User, LogOut, Menu, X } from "lucide-react";
+import { Plus, User, LogOut, Menu, X, Shield } from "lucide-react";
 import eventifyLogo from "@/assets/eventify-logo.png";
 
 interface NavbarProps {
