@@ -9,6 +9,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PaymentModal from "@/components/PaymentModal";
 
 type EventWithCategory = Tables<"events"> & { categories: { name: string; icon: string | null } | null };
 
