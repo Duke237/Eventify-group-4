@@ -69,12 +69,23 @@ const EventDetail = () => {
       return;
     }
     if (!event) return;
+    // For paid events, show payment modal instead
+    if (!event.is_free && event.price && event.price > 0) {
+      setShowPayment(true);
+      return;
+    }
+
+    await doRegister("free");
+  };
+
+  const doRegister = async (paymentStatus: string) => {
+    if (!user || !event) return;
     setRegistering(true);
 
     const { error } = await supabase.from("event_registrations").insert({
       event_id: event.id,
       user_id: user.id,
-      payment_status: event.is_free ? "free" : "pending",
+      payment_status: paymentStatus,
       amount: event.is_free ? 0 : (event.price || 0),
     });
 
@@ -89,7 +100,7 @@ const EventDetail = () => {
     } else {
       setRegistered(true);
       setAttendeeCount((c) => c + 1);
-      toast({ title: "Registered!", description: event.is_free ? "You're all set!" : "Registration confirmed." });
+      toast({ title: "Registered!", description: event.is_free ? "You're all set!" : "Payment successful! You're registered." });
     }
   };
 
