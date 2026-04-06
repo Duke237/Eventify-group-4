@@ -24,6 +24,7 @@ const EventDetail = () => {
   const [registered, setRegistered] = useState(false);
   const [registering, setRegistering] = useState(false);
   const [attendeeCount, setAttendeeCount] = useState(0);
+  const [showPayment, setShowPayment] = useState(false);
 
   useEffect(() => {
     if (!id) return;
