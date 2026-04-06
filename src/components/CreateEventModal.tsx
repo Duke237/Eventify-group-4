@@ -42,8 +42,8 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      toast({ title: "File too large", description: "Max 5MB", variant: "destructive" });
+    if (file.size > 25 * 1024 * 1024) {
+      toast({ title: "File too large", description: "Max 25MB", variant: "destructive" });
       return;
     }
     setImageFile(file);
