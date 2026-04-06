@@ -205,18 +205,18 @@ const AdminDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-4 md:px-10 py-4 flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/")} className="text-primary-foreground hover:bg-primary-foreground/10">
-          <ArrowLeft className="w-5 h-5" />
+      <div className="bg-primary text-primary-foreground px-3 sm:px-4 md:px-10 py-3 sm:py-4 flex items-center gap-2 sm:gap-4">
+        <Button variant="ghost" size="icon" onClick={() => navigate("/")} className="text-primary-foreground hover:bg-primary-foreground/10 h-8 w-8 sm:h-10 sm:w-10">
+          <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
         </Button>
-        <Shield className="w-6 h-6" />
-        <h1 className="font-heading font-bold text-lg md:text-xl">Admin Dashboard</h1>
-        <span className="ml-auto text-xs text-primary-foreground/60 font-heading">{user?.email}</span>
+        <Shield className="w-5 h-5 sm:w-6 sm:h-6" />
+        <h1 className="font-heading font-bold text-base sm:text-lg md:text-xl">Admin</h1>
+        <span className="ml-auto text-[10px] sm:text-xs text-primary-foreground/60 font-heading truncate max-w-[120px] sm:max-w-none">{user?.email}</span>
       </div>
 
-      <div className="px-4 md:px-10 py-6 max-w-[1400px] mx-auto">
+      <div className="px-3 sm:px-4 md:px-10 py-4 sm:py-6 max-w-[1400px] mx-auto">
         {/* Stats Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 mb-6 sm:mb-8">
           <Card className="border-none shadow-md">
             <CardContent className="p-4 flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-blue-100"><Users className="w-5 h-5 text-blue-600" /></div>
@@ -257,11 +257,11 @@ const AdminDashboard = () => {
 
         {/* Tabs */}
         <Tabs defaultValue="users" className="space-y-4">
-          <TabsList className="bg-card border shadow-sm h-auto flex-wrap">
-            <TabsTrigger value="users" className="font-heading text-sm gap-1.5"><Users className="w-4 h-4" />Users</TabsTrigger>
-            <TabsTrigger value="events" className="font-heading text-sm gap-1.5"><Calendar className="w-4 h-4" />Events</TabsTrigger>
-            <TabsTrigger value="activity" className="font-heading text-sm gap-1.5"><Activity className="w-4 h-4" />Activity</TabsTrigger>
-            <TabsTrigger value="email" className="font-heading text-sm gap-1.5"><Mail className="w-4 h-4" />Send Email</TabsTrigger>
+          <TabsList className="bg-card border shadow-sm h-auto flex-wrap w-full justify-start">
+            <TabsTrigger value="users" className="font-heading text-xs sm:text-sm gap-1 sm:gap-1.5"><Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="hidden sm:inline">Users</span></TabsTrigger>
+            <TabsTrigger value="events" className="font-heading text-xs sm:text-sm gap-1 sm:gap-1.5"><Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="hidden sm:inline">Events</span></TabsTrigger>
+            <TabsTrigger value="activity" className="font-heading text-xs sm:text-sm gap-1 sm:gap-1.5"><Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="hidden sm:inline">Activity</span></TabsTrigger>
+            <TabsTrigger value="email" className="font-heading text-xs sm:text-sm gap-1 sm:gap-1.5"><Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="hidden sm:inline">Email</span></TabsTrigger>
           </TabsList>
 
           {/* Users Tab */}

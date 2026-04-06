@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { X, Upload, Image as ImageIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
@@ -15,6 +15,7 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
   const { toast } = useToast();
   const [categories, setCategories] = useState<Tables<"categories">[]>([]);
   const [loading, setLoading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -23,9 +24,12 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
   const [venue, setVenue] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isFree, setIsFree] = useState(true);
   const [price, setPrice] = useState("");
   const [capacity, setCapacity] = useState("");
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     supabase.from("categories").select("*").then(({ data }) => {
@@ -35,10 +39,50 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
 
   if (!isOpen) return null;
 
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: "File too large", description: "Max 5MB", variant: "destructive" });
+      return;
+    }
+    setImageFile(file);
+    setImageUrl("");
+    setImagePreview(URL.createObjectURL(file));
+  };
+
+  const removeImage = () => {
+    setImageFile(null);
+    setImagePreview(null);
+    setImageUrl("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const uploadImage = async (): Promise<string | null> => {
+    if (!imageFile || !user) return null;
+    setUploading(true);
+    const ext = imageFile.name.split(".").pop();
+    const path = `${user.id}/${Date.now()}.${ext}`;
+    const { error } = await supabase.storage.from("event-images").upload(path, imageFile);
+    setUploading(false);
+    if (error) {
+      toast({ title: "Upload failed", description: error.message, variant: "destructive" });
+      return null;
+    }
+    const { data: urlData } = supabase.storage.from("event-images").getPublicUrl(path);
+    return urlData.publicUrl;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
     setLoading(true);
+
+    let finalImageUrl = imageUrl.trim() || null;
+    if (imageFile) {
+      const uploaded = await uploadImage();
+      if (uploaded) finalImageUrl = uploaded;
+    }
 
     const { error } = await supabase.from("events").insert({
       creator_id: user.id,
@@ -48,7 +92,7 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
       location: location.trim() || null,
       venue: venue.trim() || null,
       category_id: categoryId || null,
-      image_url: imageUrl.trim() || null,
+      image_url: finalImageUrl,
       is_free: isFree,
       price: isFree ? 0 : parseFloat(price) || 0,
       capacity: capacity ? parseInt(capacity) : null,
@@ -63,6 +107,7 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
       onClose();
       setTitle(""); setDescription(""); setDate(""); setLocation(""); setVenue("");
       setCategoryId(""); setImageUrl(""); setIsFree(true); setPrice(""); setCapacity("");
+      removeImage();
     }
   };
 
@@ -116,9 +161,34 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
             </div>
           </div>
 
+          {/* Image Upload */}
           <div className="flex flex-col gap-1">
-            <label className="text-xs text-muted-foreground font-semibold">Image URL</label>
-            <input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} className={inputCls} placeholder="https://..." />
+            <label className="text-xs text-muted-foreground font-semibold">Event Image</label>
+            {imagePreview ? (
+              <div className="relative w-full h-36 rounded-lg overflow-hidden border border-input">
+                <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                <button type="button" onClick={removeImage} className="absolute top-2 right-2 bg-foreground/70 text-background rounded-full p-1 border-none hover:bg-foreground/90">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full h-28 border-2 border-dashed border-input rounded-lg flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors"
+              >
+                <Upload className="w-6 h-6 text-muted-foreground" />
+                <span className="text-xs text-muted-foreground">Click to upload image (max 5MB)</span>
+              </div>
+            )}
+            <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileSelect} className="hidden" />
+            <span className="text-xs text-muted-foreground mt-1">Or paste an image URL:</span>
+            <input
+              value={imageUrl}
+              onChange={(e) => { setImageUrl(e.target.value); setImageFile(null); setImagePreview(null); }}
+              className={inputCls}
+              placeholder="https://..."
+              disabled={!!imageFile}
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -126,10 +196,10 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
               <label className="text-xs text-muted-foreground font-semibold">Pricing</label>
               <div className="flex gap-3 items-center">
                 <label className="flex items-center gap-1.5 text-sm cursor-pointer">
-                  <input type="radio" checked={isFree} onChange={() => setIsFree(true)} className="accent-ev-purple" /> Free
+                  <input type="radio" checked={isFree} onChange={() => setIsFree(true)} className="accent-primary" /> Free
                 </label>
                 <label className="flex items-center gap-1.5 text-sm cursor-pointer">
-                  <input type="radio" checked={!isFree} onChange={() => setIsFree(false)} className="accent-ev-purple" /> Paid
+                  <input type="radio" checked={!isFree} onChange={() => setIsFree(false)} className="accent-primary" /> Paid
                 </label>
               </div>
               {!isFree && (
@@ -144,10 +214,10 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || uploading}
             className="w-full h-12 bg-secondary text-secondary-foreground border-none rounded-lg font-heading text-base font-bold mt-2 hover:brightness-95 transition-all disabled:opacity-50"
           >
-            {loading ? "Creating..." : "Create Event"}
+            {uploading ? "Uploading image..." : loading ? "Creating..." : "Create Event"}
           </button>
         </form>
       </div>
