@@ -42,8 +42,8 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      toast({ title: "File too large", description: "Max 5MB", variant: "destructive" });
+    if (file.size > 25 * 1024 * 1024) {
+      toast({ title: "File too large", description: "Max 25MB", variant: "destructive" });
       return;
     }
     setImageFile(file);
@@ -177,10 +177,10 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
                 className="w-full h-28 border-2 border-dashed border-input rounded-lg flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-primary hover:bg-primary/5 transition-colors"
               >
                 <Upload className="w-6 h-6 text-muted-foreground" />
-                <span className="text-xs text-muted-foreground">Click to upload image (max 5MB)</span>
+                <span className="text-xs text-muted-foreground">Click to upload image (max 25MB)</span>
               </div>
             )}
-            <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileSelect} className="hidden" />
+            <input ref={fileInputRef} type="file" accept="image/*,.heic,.heif,.webp,.avif,.svg,.bmp,.tiff,.tif" onChange={handleFileSelect} className="hidden" />
             <span className="text-xs text-muted-foreground mt-1">Or paste an image URL:</span>
             <input
               value={imageUrl}

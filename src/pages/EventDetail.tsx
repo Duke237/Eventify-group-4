@@ -9,6 +9,7 @@ import type { Tables } from "@/integrations/supabase/types";
 import { CategoryIcon } from "@/lib/categoryIcons";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PaymentModal from "@/components/PaymentModal";
 
 type EventWithCategory = Tables<"events"> & { categories: { name: string; icon: string | null } | null };
 
@@ -23,6 +24,7 @@ const EventDetail = () => {
   const [registered, setRegistered] = useState(false);
   const [registering, setRegistering] = useState(false);
   const [attendeeCount, setAttendeeCount] = useState(0);
+  const [showPayment, setShowPayment] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -67,12 +69,23 @@ const EventDetail = () => {
       return;
     }
     if (!event) return;
+    // For paid events, show payment modal instead
+    if (!event.is_free && event.price && event.price > 0) {
+      setShowPayment(true);
+      return;
+    }
+
+    await doRegister("free");
+  };
+
+  const doRegister = async (paymentStatus: string) => {
+    if (!user || !event) return;
     setRegistering(true);
 
     const { error } = await supabase.from("event_registrations").insert({
       event_id: event.id,
       user_id: user.id,
-      payment_status: event.is_free ? "free" : "pending",
+      payment_status: paymentStatus,
       amount: event.is_free ? 0 : (event.price || 0),
     });
 
@@ -87,7 +100,7 @@ const EventDetail = () => {
     } else {
       setRegistered(true);
       setAttendeeCount((c) => c + 1);
-      toast({ title: "Registered!", description: event.is_free ? "You're all set!" : "Registration confirmed." });
+      toast({ title: "Registered!", description: event.is_free ? "You're all set!" : "Payment successful! You're registered." });
     }
   };
 
@@ -306,6 +319,16 @@ const EventDetail = () => {
           </div>
         </div>
       </div>
+
+      {event && (
+        <PaymentModal
+          isOpen={showPayment}
+          onClose={() => setShowPayment(false)}
+          onSuccess={() => { setShowPayment(false); doRegister("paid"); }}
+          eventTitle={event.title}
+          amount={event.price || 0}
+        />
+      )}
 
       <div className="mt-auto" />
       <Footer />
