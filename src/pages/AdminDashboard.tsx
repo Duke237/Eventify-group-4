@@ -214,9 +214,9 @@ const AdminDashboard = () => {
         <span className="ml-auto text-[10px] sm:text-xs text-primary-foreground/60 font-heading truncate max-w-[120px] sm:max-w-none">{user?.email}</span>
       </div>
 
-      <div className="px-4 md:px-10 py-6 max-w-[1400px] mx-auto">
+      <div className="px-3 sm:px-4 md:px-10 py-4 sm:py-6 max-w-[1400px] mx-auto">
         {/* Stats Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 mb-6 sm:mb-8">
           <Card className="border-none shadow-md">
             <CardContent className="p-4 flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-blue-100"><Users className="w-5 h-5 text-blue-600" /></div>
