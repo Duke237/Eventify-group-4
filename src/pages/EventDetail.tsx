@@ -320,6 +320,16 @@ const EventDetail = () => {
         </div>
       </div>
 
+      {event && (
+        <PaymentModal
+          isOpen={showPayment}
+          onClose={() => setShowPayment(false)}
+          onSuccess={() => { setShowPayment(false); doRegister("paid"); }}
+          eventTitle={event.title}
+          amount={event.price || 0}
+        />
+      )}
+
       <div className="mt-auto" />
       <Footer />
     </div>

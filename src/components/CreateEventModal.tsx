@@ -180,7 +180,7 @@ const CreateEventModal = ({ isOpen, onClose }: CreateEventModalProps) => {
                 <span className="text-xs text-muted-foreground">Click to upload image (max 25MB)</span>
               </div>
             )}
-            <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileSelect} className="hidden" />
+            <input ref={fileInputRef} type="file" accept="image/*,.heic,.heif,.webp,.avif,.svg,.bmp,.tiff,.tif" onChange={handleFileSelect} className="hidden" />
             <span className="text-xs text-muted-foreground mt-1">Or paste an image URL:</span>
             <input
               value={imageUrl}
