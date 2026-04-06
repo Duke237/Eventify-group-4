@@ -205,13 +205,13 @@ const AdminDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-4 md:px-10 py-4 flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate("/")} className="text-primary-foreground hover:bg-primary-foreground/10">
-          <ArrowLeft className="w-5 h-5" />
+      <div className="bg-primary text-primary-foreground px-3 sm:px-4 md:px-10 py-3 sm:py-4 flex items-center gap-2 sm:gap-4">
+        <Button variant="ghost" size="icon" onClick={() => navigate("/")} className="text-primary-foreground hover:bg-primary-foreground/10 h-8 w-8 sm:h-10 sm:w-10">
+          <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
         </Button>
-        <Shield className="w-6 h-6" />
-        <h1 className="font-heading font-bold text-lg md:text-xl">Admin Dashboard</h1>
-        <span className="ml-auto text-xs text-primary-foreground/60 font-heading">{user?.email}</span>
+        <Shield className="w-5 h-5 sm:w-6 sm:h-6" />
+        <h1 className="font-heading font-bold text-base sm:text-lg md:text-xl">Admin</h1>
+        <span className="ml-auto text-[10px] sm:text-xs text-primary-foreground/60 font-heading truncate max-w-[120px] sm:max-w-none">{user?.email}</span>
       </div>
 
       <div className="px-4 md:px-10 py-6 max-w-[1400px] mx-auto">
