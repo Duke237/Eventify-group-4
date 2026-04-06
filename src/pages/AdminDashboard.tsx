@@ -257,11 +257,11 @@ const AdminDashboard = () => {
 
         {/* Tabs */}
         <Tabs defaultValue="users" className="space-y-4">
-          <TabsList className="bg-card border shadow-sm h-auto flex-wrap">
-            <TabsTrigger value="users" className="font-heading text-sm gap-1.5"><Users className="w-4 h-4" />Users</TabsTrigger>
-            <TabsTrigger value="events" className="font-heading text-sm gap-1.5"><Calendar className="w-4 h-4" />Events</TabsTrigger>
-            <TabsTrigger value="activity" className="font-heading text-sm gap-1.5"><Activity className="w-4 h-4" />Activity</TabsTrigger>
-            <TabsTrigger value="email" className="font-heading text-sm gap-1.5"><Mail className="w-4 h-4" />Send Email</TabsTrigger>
+          <TabsList className="bg-card border shadow-sm h-auto flex-wrap w-full justify-start">
+            <TabsTrigger value="users" className="font-heading text-xs sm:text-sm gap-1 sm:gap-1.5"><Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="hidden sm:inline">Users</span></TabsTrigger>
+            <TabsTrigger value="events" className="font-heading text-xs sm:text-sm gap-1 sm:gap-1.5"><Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="hidden sm:inline">Events</span></TabsTrigger>
+            <TabsTrigger value="activity" className="font-heading text-xs sm:text-sm gap-1 sm:gap-1.5"><Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="hidden sm:inline">Activity</span></TabsTrigger>
+            <TabsTrigger value="email" className="font-heading text-xs sm:text-sm gap-1 sm:gap-1.5"><Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" /><span className="hidden sm:inline">Email</span></TabsTrigger>
           </TabsList>
 
           {/* Users Tab */}
