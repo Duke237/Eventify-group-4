@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Search } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Search, MapPin, ChevronDown } from "lucide-react";
 
 const heroImages = [
   "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1400&q=80",
@@ -9,6 +9,8 @@ const heroImages = [
   "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1400&q=80",
 ];
 
+const cities = ["Mumbai", "Delhi", "Bangalore", "Chennai", "Kolkata", "Online", "Detect My Location"];
+
 interface HeroProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
@@ -16,6 +18,9 @@ interface HeroProps {
 
 const Hero = ({ searchQuery, onSearchChange }: HeroProps) => {
   const [current, setCurrent] = useState(0);
+  const [selectedCity, setSelectedCity] = useState("Mumbai");
+  const [cityOpen, setCityOpen] = useState(false);
+  const cityRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -24,44 +29,85 @@ const Hero = ({ searchQuery, onSearchChange }: HeroProps) => {
     return () => clearInterval(timer);
   }, []);
 
+  // Close city dropdown on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (cityRef.current && !cityRef.current.contains(e.target as Node)) setCityOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
   return (
     <section className="relative min-h-[420px] md:min-h-[520px] flex items-center overflow-hidden">
-      {/* Sliding backgrounds */}
       {heroImages.map((img, i) => (
         <div
           key={i}
           className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out"
-          style={{
-            backgroundImage: `url(${img})`,
-            opacity: i === current ? 1 : 0,
-          }}
+          style={{ backgroundImage: `url(${img})`, opacity: i === current ? 1 : 0 }}
         />
       ))}
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-primary/60" />
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent" />
+      <div className="absolute inset-0 bg-primary/70" />
 
-      <div className="relative z-10 max-w-[880px] px-5 md:px-16 py-14 md:py-16">
-        <h1 className="font-heading font-extrabold text-[clamp(26px,3.8vw,52px)] text-card leading-tight mb-10">
+      <div className="relative z-10 w-full max-w-[900px] mx-auto px-5 md:px-16 py-14 md:py-20">
+        <h1 className="font-heading font-extrabold text-[clamp(24px,3.6vw,48px)] text-card leading-tight mb-3">
           Don't miss out!
           <br />
-          Explore the <span className="text-secondary">vibrant events</span> happening locally and globally.
+          Explore the <span className="text-secondary">vibrant events</span>
+          <br className="hidden sm:block" /> happening near you.
         </h1>
+        <p className="text-card/60 text-base mb-8 max-w-lg">
+          Find concerts, meetups, workshops and more — curated for you.
+        </p>
 
-        <div className="bg-card rounded-xl flex items-center shadow-2xl overflow-hidden">
+        {/* Search bar */}
+        <div className="bg-card rounded-xl flex flex-col sm:flex-row items-stretch shadow-2xl overflow-visible relative">
+          {/* Search input */}
           <div className="flex-1 flex items-center gap-3 px-5">
             <Search className="w-5 h-5 text-muted-foreground flex-shrink-0" />
             <input
               type="text"
-              placeholder="Search events, categories, locations..."
+              placeholder="Search Events, Categories, Location…"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="flex-1 border-none outline-none font-heading text-sm text-card-foreground py-5 bg-transparent min-w-0 placeholder:text-muted-foreground/50"
+              className="flex-1 border-none outline-none font-heading text-sm text-card-foreground py-4 bg-transparent min-w-0 placeholder:text-muted-foreground/50"
             />
           </div>
-          <button className="bg-primary text-secondary border-none px-8 font-heading text-sm font-bold flex items-center gap-2 self-stretch hover:brightness-110 transition-all flex-shrink-0">
+
+          {/* Divider */}
+          <div className="hidden sm:block w-px bg-border self-stretch my-3" />
+
+          {/* Location picker */}
+          <div className="relative" ref={cityRef}>
+            <button
+              onClick={() => setCityOpen(!cityOpen)}
+              className="flex items-center gap-2 px-5 py-4 bg-transparent border-none text-card-foreground font-heading text-sm font-medium hover:bg-muted/50 transition-colors whitespace-nowrap"
+            >
+              <MapPin className="w-4 h-4 text-ev-purple" />
+              {selectedCity}
+              <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 ${cityOpen ? "rotate-180" : ""}`} />
+            </button>
+            {cityOpen && (
+              <div className="absolute top-full left-0 mt-1 bg-card rounded-lg shadow-xl border min-w-[200px] py-1 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                {cities.map((city) => (
+                  <button
+                    key={city}
+                    onClick={() => { setSelectedCity(city); setCityOpen(false); }}
+                    className={`w-full text-left px-4 py-2.5 text-sm font-heading hover:bg-muted transition-colors bg-transparent border-none ${
+                      city === selectedCity ? "text-ev-purple font-bold" : "text-card-foreground"
+                    }`}
+                  >
+                    {city}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Search button */}
+          <button className="bg-primary text-secondary border-none px-7 font-heading text-sm font-bold flex items-center justify-center gap-2 py-3.5 sm:py-0 sm:self-stretch sm:rounded-none sm:rounded-r-xl hover:brightness-110 transition-all flex-shrink-0">
             <Search className="w-4 h-4" />
-            <span className="hidden sm:inline">Search</span>
+            Search
           </button>
         </div>
       </div>
