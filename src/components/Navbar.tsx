@@ -3,7 +3,6 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Plus, User, LogOut, Menu, X, Shield, Ticket, Heart, Settings, ChevronDown } from "lucide-react";
-import eventifyLogo from "@/assets/eventify-logo.png";
 
 interface NavbarProps {
   onOpenAuth: (mode: "login" | "signup") => void;
@@ -32,7 +31,6 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
     navigate("/");
   };
 
-  // Close dropdown on outside click or Escape
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
       if (ddRef.current && !ddRef.current.contains(e.target as Node)) setProfileDd(false);
@@ -52,9 +50,18 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
 
   return (
     <nav className="sticky top-0 z-50 bg-primary h-[72px] flex items-center px-4 md:px-10">
-      {/* Logo */}
-      <Link to="/" className="flex items-center gap-2 mr-6 flex-shrink-0">
-        <img src={eventifyLogo} alt="Eventify" className="h-8 md:h-9 w-auto object-contain" />
+      {/* Logo with ticket icon */}
+      <Link to="/" className="flex items-center gap-1.5 mr-6 flex-shrink-0">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" className="flex-shrink-0">
+          <rect x="2" y="6" width="28" height="20" rx="3" fill="hsl(var(--secondary))" />
+          <rect x="5" y="9" width="22" height="14" rx="2" fill="hsl(var(--primary))" />
+          <circle cx="10" cy="16" r="2" fill="hsl(var(--secondary))" />
+          <rect x="14" y="13" width="10" height="2" rx="1" fill="hsl(var(--secondary))" />
+          <rect x="14" y="17" width="7" height="2" rx="1" fill="hsl(var(--secondary))" opacity="0.6" />
+          <line x1="12" y1="6" x2="12" y2="10" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="1 1" />
+          <line x1="12" y1="22" x2="12" y2="26" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="1 1" />
+        </svg>
+        <span className="font-display text-secondary text-[22px] leading-none">Eventify</span>
       </Link>
 
       {/* Center nav links — desktop */}
@@ -66,7 +73,7 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
               key={link.label}
               to={link.path}
               className={`relative text-primary-foreground/80 font-heading text-sm font-medium px-4 py-5 hover:text-primary-foreground transition-colors ${
-                isActive ? "text-primary-foreground" : ""
+                isActive ? "text-primary-foreground font-semibold" : ""
               }`}
             >
               {link.label}
@@ -83,9 +90,8 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
         <div className="hidden md:flex items-center gap-3 ml-auto">
           <button
             onClick={onCreateEvent}
-            className="bg-secondary text-secondary-foreground border-none rounded-lg px-5 py-2.5 font-heading text-sm font-bold hover:brightness-95 transition-all flex items-center gap-1.5"
+            className="text-primary-foreground/80 font-heading text-sm font-medium bg-transparent border-none hover:text-primary-foreground transition-colors px-3 py-2"
           >
-            <Plus className="w-4 h-4" />
             Create Event
           </button>
 
@@ -119,51 +125,28 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
                 <div className="px-4 py-2.5 border-b border-border">
                   <p className="text-sm font-heading font-bold text-card-foreground">{profile?.full_name || "User"}</p>
                 </div>
-                <Link
-                  to="/"
-                  onClick={() => setProfileDd(false)}
-                  className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors"
-                >
+                <Link to="/" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
                   <User className="w-4 h-4 text-muted-foreground" /> My Profile
                 </Link>
-                <Link
-                  to="/"
-                  onClick={() => setProfileDd(false)}
-                  className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors"
-                >
+                <Link to="/" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
                   <Ticket className="w-4 h-4 text-muted-foreground" /> My Tickets
                 </Link>
-                <Link
-                  to="/"
-                  onClick={() => setProfileDd(false)}
-                  className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors"
-                >
+                <Link to="/" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
                   <Heart className="w-4 h-4 text-muted-foreground" /> Interested Events
                 </Link>
-                <Link
-                  to="/"
-                  onClick={() => setProfileDd(false)}
-                  className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors"
-                >
+                <Link to="/" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
                   <Settings className="w-4 h-4 text-muted-foreground" /> Account Settings
                 </Link>
                 {isAdmin && (
                   <>
                     <div className="h-px bg-border mx-2 my-1" />
-                    <Link
-                      to="/admin"
-                      onClick={() => setProfileDd(false)}
-                      className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors"
-                    >
+                    <Link to="/admin" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
                       <Shield className="w-4 h-4 text-muted-foreground" /> Admin Panel
                     </Link>
                   </>
                 )}
                 <div className="h-px bg-border mx-2 my-1" />
-                <button
-                  onClick={handleSignOut}
-                  className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading font-medium text-destructive hover:bg-muted transition-colors bg-transparent border-none"
-                >
+                <button onClick={handleSignOut} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading font-medium text-destructive hover:bg-muted transition-colors bg-transparent border-none">
                   <LogOut className="w-4 h-4" /> Log Out
                 </button>
               </div>
@@ -171,16 +154,22 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
           </div>
         </div>
       ) : (
-        <div className="hidden md:flex items-center gap-2 ml-auto">
+        <div className="hidden md:flex items-center gap-3 ml-auto">
+          <button
+            onClick={onCreateEvent}
+            className="text-primary-foreground/80 font-heading text-sm font-medium bg-transparent border-none hover:text-primary-foreground transition-colors px-3 py-2"
+          >
+            Create Event
+          </button>
           <button
             onClick={() => onOpenAuth("login")}
-            className="text-primary-foreground font-heading text-sm font-medium px-4 py-2 bg-transparent border-none rounded-md hover:bg-primary-foreground/10 transition-colors"
+            className="text-primary-foreground/80 font-heading text-sm font-medium px-4 py-2 bg-transparent border-none hover:text-primary-foreground transition-colors"
           >
             Login
           </button>
           <button
             onClick={() => onOpenAuth("signup")}
-            className="bg-secondary text-secondary-foreground font-heading text-sm font-bold px-6 py-2.5 border-none rounded-lg hover:brightness-95 transition-all"
+            className="bg-secondary text-secondary-foreground font-heading text-sm font-bold px-6 py-2 border-2 border-secondary rounded-md hover:brightness-95 transition-all"
           >
             Sign Up
           </button>
