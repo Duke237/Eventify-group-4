@@ -29,7 +29,6 @@ const Hero = ({ searchQuery, onSearchChange }: HeroProps) => {
     return () => clearInterval(timer);
   }, []);
 
-  // Close city dropdown on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (cityRef.current && !cityRef.current.contains(e.target as Node)) setCityOpen(false);
@@ -56,18 +55,15 @@ const Hero = ({ searchQuery, onSearchChange }: HeroProps) => {
           Explore the <span className="text-secondary">vibrant events</span>
           <br className="hidden sm:block" /> happening locally and globally.
         </h1>
-        <p className="text-card/60 text-base mb-8 max-w-lg">
-          Find concerts, meetups, workshops and more — curated for you.
-        </p>
 
-        {/* Search bar */}
-        <div className="bg-card rounded-xl flex flex-col sm:flex-row items-stretch shadow-2xl overflow-visible relative">
+        {/* Search bar — no dark search button, matches Figma */}
+        <div className="bg-card rounded-xl flex items-center shadow-2xl overflow-visible relative max-w-[620px]">
           {/* Search input */}
           <div className="flex-1 flex items-center gap-3 px-5">
             <Search className="w-5 h-5 text-muted-foreground flex-shrink-0" />
             <input
               type="text"
-              placeholder="Search Events, Categories, Location…"
+              placeholder="Search Events, Categories, Location..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               className="flex-1 border-none outline-none font-heading text-sm text-card-foreground py-4 bg-transparent min-w-0 placeholder:text-muted-foreground/50"
@@ -75,7 +71,7 @@ const Hero = ({ searchQuery, onSearchChange }: HeroProps) => {
           </div>
 
           {/* Divider */}
-          <div className="hidden sm:block w-px bg-border self-stretch my-3" />
+          <div className="w-px bg-border self-stretch my-3" />
 
           {/* Location picker */}
           <div className="relative" ref={cityRef}>
@@ -83,7 +79,7 @@ const Hero = ({ searchQuery, onSearchChange }: HeroProps) => {
               onClick={() => setCityOpen(!cityOpen)}
               className="flex items-center gap-2 px-5 py-4 bg-transparent border-none text-card-foreground font-heading text-sm font-medium hover:bg-muted/50 transition-colors whitespace-nowrap"
             >
-              <MapPin className="w-4 h-4 text-ev-purple" />
+              <MapPin className="w-4 h-4 text-muted-foreground" />
               {selectedCity}
               <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 ${cityOpen ? "rotate-180" : ""}`} />
             </button>
@@ -103,12 +99,6 @@ const Hero = ({ searchQuery, onSearchChange }: HeroProps) => {
               </div>
             )}
           </div>
-
-          {/* Search button */}
-          <button className="bg-primary text-secondary border-none px-7 font-heading text-sm font-bold flex items-center justify-center gap-2 py-3.5 sm:py-0 sm:self-stretch sm:rounded-none sm:rounded-r-xl hover:brightness-110 transition-all flex-shrink-0">
-            <Search className="w-4 h-4" />
-            Search
-          </button>
         </div>
       </div>
     </section>

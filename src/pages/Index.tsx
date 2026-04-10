@@ -102,11 +102,11 @@ const Index = () => {
       {/* Explore Categories */}
       <ExploreCategories />
 
-      {/* Popular Events */}
-      <section id="events" className="bg-background px-5 md:px-16 py-14">
+      {/* Popular Events in Mumbai */}
+      <section id="events" className="bg-card px-5 md:px-16 py-14">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-heading font-bold text-[clamp(20px,2.5vw,32px)] text-foreground mb-7">
-            Popular Events
+          <h2 className="font-heading font-bold text-[clamp(20px,2.5vw,28px)] text-foreground mb-5">
+            Popular Events in Mumbai
           </h2>
 
           <EventFilterChips active={selectedChip} onSelect={setSelectedChip} />
@@ -114,9 +114,9 @@ const Index = () => {
           {eventsLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-card rounded-xl overflow-hidden shadow-md">
-                  <div className="h-[200px] animate-shimmer" />
-                  <div className="p-4 space-y-3">
+                <div key={i} className="rounded-xl overflow-hidden">
+                  <div className="h-[200px] animate-shimmer rounded-xl" />
+                  <div className="pt-3 space-y-2">
                     <div className="h-4 w-3/4 animate-shimmer rounded" />
                     <div className="h-3 w-1/2 animate-shimmer rounded" />
                   </div>
@@ -138,13 +138,55 @@ const Index = () => {
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                {filtered.map((event) => (
+                {filtered.slice(0, 6).map((event) => (
                   <EventCard key={event.id} event={event} />
                 ))}
               </div>
-              {filtered.length > 6 && (
+              <div className="text-center mt-10">
+                <button className="px-12 py-3 rounded-lg border border-foreground text-foreground font-heading font-medium text-sm bg-transparent hover:bg-foreground hover:text-card transition-all">
+                  See More
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* Discover Best of Online Events */}
+      <section className="bg-card px-5 md:px-16 py-14 border-t border-border">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="font-heading font-bold text-[clamp(20px,2.5vw,28px)] text-foreground mb-7">
+            Discover Best of Online Events
+          </h2>
+
+          {eventsLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="rounded-xl overflow-hidden">
+                  <div className="h-[200px] animate-shimmer rounded-xl" />
+                  <div className="pt-3 space-y-2">
+                    <div className="h-4 w-3/4 animate-shimmer rounded" />
+                    <div className="h-3 w-1/2 animate-shimmer rounded" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                {events
+                  .filter((ev) => ev.location?.toLowerCase() === "online")
+                  .slice(0, 6)
+                  .map((event) => (
+                    <EventCard key={event.id} event={event} />
+                  ))}
+                {events.filter((ev) => ev.location?.toLowerCase() === "online").length === 0 && (
+                  <p className="text-muted-foreground col-span-3 text-center py-10">No online events yet.</p>
+                )}
+              </div>
+              {events.filter((ev) => ev.location?.toLowerCase() === "online").length > 0 && (
                 <div className="text-center mt-10">
-                  <button className="px-8 py-3 rounded-lg border-2 border-primary text-primary font-heading font-bold text-sm bg-transparent hover:bg-primary hover:text-primary-foreground transition-all">
+                  <button className="px-12 py-3 rounded-lg border border-foreground text-foreground font-heading font-medium text-sm bg-transparent hover:bg-foreground hover:text-card transition-all">
                     See More
                   </button>
                 </div>

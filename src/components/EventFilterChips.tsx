@@ -11,10 +11,10 @@ const EventFilterChips = ({ active, onSelect }: EventFilterChipsProps) => (
       <button
         key={chip}
         onClick={() => onSelect(chip)}
-        className={`px-5 py-2 rounded-full font-heading text-xs font-bold transition-all border-[1.5px] ${
+        className={`px-5 py-2 rounded-full font-heading text-xs font-medium transition-all border ${
           active === chip
-            ? "bg-primary text-primary-foreground border-primary"
-            : "bg-card text-muted-foreground border-border hover:border-primary hover:text-foreground"
+            ? "bg-foreground text-card border-foreground"
+            : "bg-transparent text-ev-gray border-ev-lgray/50 hover:border-foreground hover:text-foreground"
         }`}
       >
         {chip}
