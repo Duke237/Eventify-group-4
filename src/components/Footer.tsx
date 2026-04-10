@@ -1,16 +1,25 @@
 import { Link } from "react-router-dom";
-import { Mail, MapPin, Phone, ArrowRight, Instagram, Twitter, Facebook, Youtube } from "lucide-react";
+import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 import eventifyLogo from "@/assets/eventify-logo.png";
 
 const footerLinks = {
-  company: ["About Us", "Press", "Blog", "Careers"],
-  help: ["Help Center", "FAQs", "Contact Us", "Refund Policy"],
-  categories: ["Entertainment", "Education", "Sports", "Technology", "Cultural", "Travel"],
+  categories: [
+    "Concerts & Gigs",
+    "Festivals & Lifestyle",
+    "Business & Networking",
+    "Food & Drinks",
+    "Performing Arts",
+    "Sports & Outdoors",
+    "Exhibitions",
+    "Workshops, Conferences & Classes",
+  ],
+  companyInfo: ["About Us", "Contact Us", "Careers", "FAQs", "Terms of Service", "Privacy Policy"],
+  help: ["Account Support", "Listing Events", "Event Ticketing", "Ticket Purchase Terms & Conditions"],
   social: [
+    { icon: Facebook, href: "#", label: "Facebook" },
     { icon: Instagram, href: "#", label: "Instagram" },
     { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Youtube, href: "#", label: "YouTube" },
+    { icon: Youtube, href: "#", label: "Youtube" },
   ],
 };
 
@@ -18,33 +27,13 @@ const Footer = () => (
   <footer className="bg-primary">
     <div className="max-w-7xl mx-auto px-5 md:px-16 pt-14 pb-10">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 mb-12">
-        {/* Company Info */}
-        <div className="col-span-2 sm:col-span-1">
-          <img src={eventifyLogo} alt="Eventify" className="h-8 w-auto object-contain mb-4" />
-          <p className="text-primary-foreground/50 text-sm leading-relaxed mb-5">
-            Discover, create, and share extraordinary events around the world.
-          </p>
-        </div>
-
-        {/* Help */}
-        <div>
-          <h4 className="font-heading font-bold text-primary-foreground text-sm mb-5">Help</h4>
-          <ul className="space-y-2.5">
-            {footerLinks.help.map((label) => (
-              <li key={label}>
-                <a href="#" className="text-primary-foreground/50 text-sm hover:text-secondary transition-colors">{label}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {/* Categories */}
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <h4 className="font-heading font-bold text-primary-foreground text-sm mb-5">Categories</h4>
           <ul className="space-y-2.5">
             {footerLinks.categories.map((label) => (
               <li key={label}>
-                <a href="#" className="text-primary-foreground/50 text-sm hover:text-secondary transition-colors">{label}</a>
+                <a href="#" className="text-ev-lgray text-sm hover:text-secondary transition-colors">{label}</a>
               </li>
             ))}
           </ul>
@@ -58,12 +47,36 @@ const Footer = () => (
               <a
                 key={label}
                 href={href}
-                className="flex items-center gap-2.5 text-primary-foreground/50 text-sm hover:text-secondary transition-colors"
+                className="flex items-center gap-2.5 text-ev-lgray text-sm hover:text-secondary transition-colors"
               >
                 <Icon className="w-4 h-4" /> {label}
               </a>
             ))}
           </div>
+        </div>
+
+        {/* Company Info */}
+        <div>
+          <h4 className="font-heading font-bold text-primary-foreground text-sm mb-5">Company Info</h4>
+          <ul className="space-y-2.5">
+            {footerLinks.companyInfo.map((label) => (
+              <li key={label}>
+                <a href="#" className="text-ev-lgray text-sm hover:text-secondary transition-colors">{label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Help */}
+        <div>
+          <h4 className="font-heading font-bold text-primary-foreground text-sm mb-5">Help</h4>
+          <ul className="space-y-2.5">
+            {footerLinks.help.map((label) => (
+              <li key={label}>
+                <a href="#" className="text-ev-lgray text-sm hover:text-secondary transition-colors">{label}</a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Download The App */}
@@ -107,7 +120,7 @@ const Footer = () => (
     {/* Bottom bar */}
     <div className="border-t border-primary-foreground/10">
       <div className="max-w-7xl mx-auto px-5 md:px-16 py-5 flex items-center justify-center">
-        <p className="text-primary-foreground/40 text-sm text-center">
+        <p className="text-ev-lgray text-sm text-center">
           © {new Date().getFullYear()} Eventify. All rights reserved.
         </p>
       </div>
