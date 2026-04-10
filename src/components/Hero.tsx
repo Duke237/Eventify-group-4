@@ -54,7 +54,7 @@ const Hero = ({ searchQuery, onSearchChange }: HeroProps) => {
           Don't miss out!
           <br />
           Explore the <span className="text-secondary">vibrant events</span>
-          <br className="hidden sm:block" /> happening near you.
+          <br className="hidden sm:block" /> happening locally and globally.
         </h1>
         <p className="text-card/60 text-base mb-8 max-w-lg">
           Find concerts, meetups, workshops and more — curated for you.

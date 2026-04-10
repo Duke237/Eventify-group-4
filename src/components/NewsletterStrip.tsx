@@ -9,13 +9,13 @@ const NewsletterStrip = () => (
         </div>
         <div>
           <h3 className="font-heading font-bold text-lg text-secondary-foreground">Subscribe to our Newsletter</h3>
-          <p className="text-secondary-foreground/60 text-sm">Receive our weekly newsletter & updates with new events.</p>
+          <p className="text-secondary-foreground/60 text-sm">Receive our weekly newsletter & updates with new events from your favourite organizers & venues.</p>
         </div>
       </div>
       <div className="flex w-full md:w-auto border border-secondary-foreground/20 rounded-lg overflow-hidden">
         <input
           type="email"
-          placeholder="Enter your email"
+          placeholder="Enter your e-mail address"
           className="flex-1 md:w-[280px] px-4 py-3 bg-transparent text-secondary-foreground text-sm placeholder:text-secondary-foreground/40 outline-none border-none"
         />
         <button className="bg-primary text-secondary font-heading font-bold text-sm px-6 py-3 border-none flex-shrink-0 hover:brightness-110 transition-all">
