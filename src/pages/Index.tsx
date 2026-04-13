@@ -86,7 +86,7 @@ const Index = () => {
     if (!user) {
       setAuthModal({ open: true, mode: "login" });
     } else {
-      setCreateModal(true);
+      navigate("/create-event");
     }
   };
 
