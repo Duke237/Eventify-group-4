@@ -31,18 +31,18 @@ const Notifications = () => {
   const unreadCount = notifs.filter((n) => !n.read).length;
 
   return (
-    <div className="min-h-screen bg-[#2B293D] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
       <div className="flex-1 max-w-2xl mx-auto w-full px-5 py-10">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="font-heading font-bold text-2xl text-white flex items-center gap-2">
-            <Bell className="w-6 h-6 text-[#FFE047]" /> Notifications
+          <h1 className="font-heading font-bold text-2xl text-foreground flex items-center gap-2">
+            <Bell className="w-6 h-6 text-secondary" /> Notifications
             {unreadCount > 0 && (
-              <span className="ml-1 text-xs bg-[#FFE047] text-[#2B293D] px-2 py-0.5 rounded-full font-heading font-bold">{unreadCount}</span>
+              <span className="ml-1 text-xs bg-secondary text-primary px-2 py-0.5 rounded-full font-heading font-bold">{unreadCount}</span>
             )}
           </h1>
           {unreadCount > 0 && (
-            <button onClick={markAllRead} className="text-xs text-[#FFE047] font-heading font-semibold bg-transparent border-none hover:underline">
+            <button onClick={markAllRead} className="text-xs text-secondary font-heading font-semibold bg-transparent border-none hover:underline">
               Mark all as read
             </button>
           )}
@@ -56,17 +56,17 @@ const Notifications = () => {
                 key={n.id}
                 onClick={() => markAsRead(n.id)}
                 className={`flex items-start gap-3 p-4 rounded-xl border transition-colors cursor-pointer ${
-                  n.read ? "bg-[#3D3B55] border-[#4a4862]" : "bg-[#3D3B55]/80 border-[#FFE047]/30 shadow-sm shadow-[#FFE047]/5"
+                  n.read ? "bg-muted border-border" : "bg-muted/80 border-secondary/30 shadow-sm shadow-[#FFE047]/5"
                 }`}
               >
-                <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${n.read ? "bg-[#4a4862]" : "bg-[#FFE047]/20"}`}>
-                  <Icon className={`w-4 h-4 ${n.read ? "text-[#A9A9A9]" : "text-[#FFE047]"}`} />
+                <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${n.read ? "bg-[#4a4862]" : "bg-secondary/20"}`}>
+                  <Icon className={`w-4 h-4 ${n.read ? "text-muted-foreground" : "text-secondary"}`} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className={`text-sm ${n.read ? "text-[#A9A9A9]" : "text-white font-medium"}`}>{n.message}</p>
-                  <span className="text-xs text-[#A9A9A9] mt-1 block">{n.time}</span>
+                  <p className={`text-sm ${n.read ? "text-muted-foreground" : "text-foreground font-medium"}`}>{n.message}</p>
+                  <span className="text-xs text-muted-foreground mt-1 block">{n.time}</span>
                 </div>
-                {!n.read && <div className="w-2.5 h-2.5 rounded-full bg-[#4539B4] shrink-0 mt-1.5" />}
+                {!n.read && <div className="w-2.5 h-2.5 rounded-full bg-ev-purple shrink-0 mt-1.5" />}
               </div>
             );
           })}

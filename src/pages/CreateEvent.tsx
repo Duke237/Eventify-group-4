@@ -119,10 +119,10 @@ const CreateEvent = () => {
     return true;
   };
 
-  const inputCls = "w-full h-11 bg-[#3D3B55] border border-[#4a4862] rounded-lg px-4 text-sm text-white outline-none focus:border-[#FFE047] transition-colors placeholder:text-[#A9A9A9]";
+  const inputCls = "w-full h-11 bg-muted border border-border rounded-lg px-4 text-sm text-foreground outline-none focus:border-secondary transition-colors placeholder:text-muted-foreground";
 
   return (
-    <div className="min-h-screen bg-[#2B293D] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
 
       <div className="flex-1 max-w-2xl mx-auto w-full px-5 py-10">
@@ -130,11 +130,11 @@ const CreateEvent = () => {
         <div className="flex items-center gap-2 mb-8">
           {STEPS.map((s, i) => (
             <div key={s} className="flex items-center gap-2 flex-1">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-heading font-bold shrink-0 ${i < step ? "bg-[#FFE047] text-[#2B293D]" : i === step ? "bg-[#FFE047] text-[#2B293D]" : "bg-[#3D3B55] text-[#A9A9A9]"}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-heading font-bold shrink-0 ${i < step ? "bg-secondary text-primary" : i === step ? "bg-secondary text-primary" : "bg-muted text-muted-foreground"}`}>
                 {i < step ? <Check className="w-4 h-4" /> : i + 1}
               </div>
-              <span className={`text-xs font-heading hidden sm:block ${i <= step ? "text-white" : "text-[#A9A9A9]"}`}>{s}</span>
-              {i < STEPS.length - 1 && <div className={`flex-1 h-0.5 ${i < step ? "bg-[#FFE047]" : "bg-[#3D3B55]"}`} />}
+              <span className={`text-xs font-heading hidden sm:block ${i <= step ? "text-foreground" : "text-muted-foreground"}`}>{s}</span>
+              {i < STEPS.length - 1 && <div className={`flex-1 h-0.5 ${i < step ? "bg-secondary" : "bg-muted"}`} />}
             </div>
           ))}
         </div>
@@ -142,40 +142,40 @@ const CreateEvent = () => {
         {/* Step 1: Basic Info */}
         {step === 0 && (
           <div className="flex flex-col gap-5">
-            <h2 className="font-heading font-bold text-xl text-white flex items-center gap-2">
-              <TicketIcon className="w-5 h-5 text-[#FFE047]" /> Basic Information
+            <h2 className="font-heading font-bold text-xl text-foreground flex items-center gap-2">
+              <TicketIcon className="w-5 h-5 text-secondary" /> Basic Information
             </h2>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#A9A9A9] font-heading font-semibold">Event Name *</label>
+              <label className="text-xs text-muted-foreground font-heading font-semibold">Event Name *</label>
               <input value={title} onChange={(e) => setTitle(e.target.value)} className={inputCls} placeholder="Give your event a catchy name" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#A9A9A9] font-heading font-semibold">Category</label>
+              <label className="text-xs text-muted-foreground font-heading font-semibold">Category</label>
               <div className="relative">
                 <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className={`${inputCls} appearance-none`}>
                   <option value="">Select category</option>
                   {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A9A9A9] pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#A9A9A9] font-heading font-semibold">Description</label>
+              <label className="text-xs text-muted-foreground font-heading font-semibold">Description</label>
               <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={5} className={`${inputCls} h-auto py-3 resize-none`} placeholder="Tell people what your event is about..." />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#A9A9A9] font-heading font-semibold">Tags</label>
+              <label className="text-xs text-muted-foreground font-heading font-semibold">Tags</label>
               <div className="flex flex-wrap gap-2 mb-1">
                 {tags.map((t) => (
-                  <span key={t} className="inline-flex items-center gap-1 bg-[#4539B4]/30 text-[#FFE047] text-xs px-2.5 py-1 rounded-full font-heading">
+                  <span key={t} className="inline-flex items-center gap-1 bg-ev-purple/30 text-secondary text-xs px-2.5 py-1 rounded-full font-heading">
                     {t}
-                    <button onClick={() => setTags(tags.filter((x) => x !== t))} className="bg-transparent border-none text-[#FFE047]/60 hover:text-[#FFE047]"><X className="w-3 h-3" /></button>
+                    <button onClick={() => setTags(tags.filter((x) => x !== t))} className="bg-transparent border-none text-secondary/60 hover:text-secondary"><X className="w-3 h-3" /></button>
                   </span>
                 ))}
               </div>
               <div className="flex gap-2">
                 <input value={tagInput} onChange={(e) => setTagInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } }} className={inputCls} placeholder="Add a tag and press Enter" />
-                <button type="button" onClick={addTag} className="px-4 h-11 bg-[#3D3B55] border border-[#4a4862] rounded-lg text-[#A9A9A9] hover:text-white hover:border-[#FFE047] transition-colors">
+                <button type="button" onClick={addTag} className="px-4 h-11 bg-muted border border-border rounded-lg text-muted-foreground hover:text-foreground hover:border-secondary transition-colors">
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
@@ -186,34 +186,34 @@ const CreateEvent = () => {
         {/* Step 2: Date & Location */}
         {step === 1 && (
           <div className="flex flex-col gap-5">
-            <h2 className="font-heading font-bold text-xl text-white flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-[#FFE047]" /> Date & Location
+            <h2 className="font-heading font-bold text-xl text-foreground flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-secondary" /> Date & Location
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-[#A9A9A9] font-heading font-semibold">Start Date & Time *</label>
+                <label className="text-xs text-muted-foreground font-heading font-semibold">Start Date & Time *</label>
                 <input type="datetime-local" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-[#A9A9A9] font-heading font-semibold">End Date & Time</label>
+                <label className="text-xs text-muted-foreground font-heading font-semibold">End Date & Time</label>
                 <input type="datetime-local" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={inputCls} />
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#A9A9A9] font-heading font-semibold flex items-center gap-1.5">
+              <label className="text-xs text-muted-foreground font-heading font-semibold flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" /> Location
               </label>
               <input value={location} onChange={(e) => setLocation(e.target.value)} className={inputCls} placeholder="City, Country" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#A9A9A9] font-heading font-semibold">Venue</label>
+              <label className="text-xs text-muted-foreground font-heading font-semibold">Venue</label>
               <input value={venue} onChange={(e) => setVenue(e.target.value)} className={inputCls} placeholder="Venue name or address" />
             </div>
             {/* Map placeholder */}
-            <div className="w-full h-40 rounded-xl bg-[#3D3B55] border border-[#4a4862] flex items-center justify-center">
+            <div className="w-full h-40 rounded-xl bg-muted border border-border flex items-center justify-center">
               <div className="text-center">
-                <MapPin className="w-8 h-8 text-[#A9A9A9] mx-auto mb-2" />
-                <span className="text-xs text-[#A9A9A9]">Map preview will appear here</span>
+                <MapPin className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
+                <span className="text-xs text-muted-foreground">Map preview will appear here</span>
               </div>
             </div>
           </div>
@@ -222,23 +222,23 @@ const CreateEvent = () => {
         {/* Step 3: Tickets */}
         {step === 2 && (
           <div className="flex flex-col gap-5">
-            <h2 className="font-heading font-bold text-xl text-white flex items-center gap-2">
-              <TicketIcon className="w-5 h-5 text-[#FFE047]" /> Tickets & Pricing
+            <h2 className="font-heading font-bold text-xl text-foreground flex items-center gap-2">
+              <TicketIcon className="w-5 h-5 text-secondary" /> Tickets & Pricing
             </h2>
             <div className="flex gap-3">
-              <button onClick={() => setIsFree(true)} className={`flex-1 h-11 rounded-lg font-heading font-semibold text-sm border transition-all ${isFree ? "bg-[#FFE047] text-[#2B293D] border-[#FFE047]" : "bg-transparent border-[#4a4862] text-[#A9A9A9] hover:border-[#FFE047]"}`}>
+              <button onClick={() => setIsFree(true)} className={`flex-1 h-11 rounded-lg font-heading font-semibold text-sm border transition-all ${isFree ? "bg-secondary text-primary border-secondary" : "bg-transparent border-border text-muted-foreground hover:border-secondary"}`}>
                 Free Event
               </button>
-              <button onClick={() => setIsFree(false)} className={`flex-1 h-11 rounded-lg font-heading font-semibold text-sm border transition-all ${!isFree ? "bg-[#FFE047] text-[#2B293D] border-[#FFE047]" : "bg-transparent border-[#4a4862] text-[#A9A9A9] hover:border-[#FFE047]"}`}>
+              <button onClick={() => setIsFree(false)} className={`flex-1 h-11 rounded-lg font-heading font-semibold text-sm border transition-all ${!isFree ? "bg-secondary text-primary border-secondary" : "bg-transparent border-border text-muted-foreground hover:border-secondary"}`}>
                 Paid Event
               </button>
             </div>
             {!isFree && (
               <div className="flex flex-col gap-3">
                 {tiers.map((tier, i) => (
-                  <div key={i} className="bg-[#3D3B55] rounded-xl p-4 border border-[#4a4862]">
+                  <div key={i} className="bg-muted rounded-xl p-4 border border-border">
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs text-[#A9A9A9] font-heading font-semibold">Tier {i + 1}</span>
+                      <span className="text-xs text-muted-foreground font-heading font-semibold">Tier {i + 1}</span>
                       {tiers.length > 1 && (
                         <button onClick={() => removeTier(i)} className="text-red-400 hover:text-red-300 bg-transparent border-none">
                           <Trash2 className="w-4 h-4" />
@@ -255,7 +255,7 @@ const CreateEvent = () => {
                     </div>
                   </div>
                 ))}
-                <button onClick={addTier} className="flex items-center gap-2 text-[#FFE047] text-sm font-heading font-semibold bg-transparent border-none hover:underline self-start">
+                <button onClick={addTier} className="flex items-center gap-2 text-secondary text-sm font-heading font-semibold bg-transparent border-none hover:underline self-start">
                   <Plus className="w-4 h-4" /> Add Another Tier
                 </button>
               </div>
@@ -266,34 +266,34 @@ const CreateEvent = () => {
         {/* Step 4: Media */}
         {step === 3 && (
           <div className="flex flex-col gap-5">
-            <h2 className="font-heading font-bold text-xl text-white flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-[#FFE047]" /> Event Media
+            <h2 className="font-heading font-bold text-xl text-foreground flex items-center gap-2">
+              <ImageIcon className="w-5 h-5 text-secondary" /> Event Media
             </h2>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#A9A9A9] font-heading font-semibold">Event Photo</label>
+              <label className="text-xs text-muted-foreground font-heading font-semibold">Event Photo</label>
               {imagePreview ? (
-                <div className="relative w-full h-52 rounded-xl overflow-hidden border border-[#4a4862]">
+                <div className="relative w-full h-52 rounded-xl overflow-hidden border border-border">
                   <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
-                  <button type="button" onClick={removeImage} className="absolute top-3 right-3 bg-black/60 text-white rounded-full p-1.5 border-none hover:bg-black/80">
+                  <button type="button" onClick={removeImage} className="absolute top-3 right-3 bg-black/60 text-foreground rounded-full p-1.5 border-none hover:bg-black/80">
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               ) : (
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full h-52 border-2 border-dashed border-[#4a4862] rounded-xl flex flex-col items-center justify-center gap-3 cursor-pointer hover:border-[#FFE047] hover:bg-[#FFE047]/5 transition-colors"
+                  className="w-full h-52 border-2 border-dashed border-border rounded-xl flex flex-col items-center justify-center gap-3 cursor-pointer hover:border-secondary hover:bg-secondary/5 transition-colors"
                 >
-                  <Upload className="w-10 h-10 text-[#A9A9A9]" />
+                  <Upload className="w-10 h-10 text-muted-foreground" />
                   <div className="text-center">
-                    <p className="text-sm text-white font-heading font-semibold">Drag & Drop or Click to Upload</p>
-                    <p className="text-xs text-[#A9A9A9] mt-1">JPG, PNG, WebP, HEIC up to 50MB</p>
+                    <p className="text-sm text-foreground font-heading font-semibold">Drag & Drop or Click to Upload</p>
+                    <p className="text-xs text-muted-foreground mt-1">JPG, PNG, WebP, HEIC up to 50MB</p>
                   </div>
                 </div>
               )}
               <input ref={fileInputRef} type="file" accept="image/*,.heic,.heif,.webp,.avif,.svg,.bmp,.tiff,.tif" onChange={handleFileSelect} className="hidden" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs text-[#A9A9A9] font-heading font-semibold">Or paste image URL</label>
+              <label className="text-xs text-muted-foreground font-heading font-semibold">Or paste image URL</label>
               <input value={imageUrl} onChange={(e) => { setImageUrl(e.target.value); setImageFile(null); setImagePreview(null); }} className={inputCls} placeholder="https://..." disabled={!!imageFile} />
             </div>
           </div>
@@ -302,16 +302,16 @@ const CreateEvent = () => {
         {/* Navigation */}
         <div className="flex items-center justify-between mt-8">
           {step > 0 ? (
-            <button onClick={() => setStep(step - 1)} className="flex items-center gap-2 h-11 px-6 rounded-lg border border-[#4a4862] text-[#A9A9A9] hover:text-white hover:border-white transition-colors bg-transparent font-heading font-semibold text-sm">
+            <button onClick={() => setStep(step - 1)} className="flex items-center gap-2 h-11 px-6 rounded-lg border border-border text-muted-foreground hover:text-foreground hover:border-white transition-colors bg-transparent font-heading font-semibold text-sm">
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
           ) : <div />}
           {step < STEPS.length - 1 ? (
-            <button onClick={() => setStep(step + 1)} disabled={!canNext()} className="flex items-center gap-2 h-11 px-8 rounded-lg bg-[#FFE047] text-[#2B293D] border-none font-heading font-bold text-sm hover:brightness-95 transition-all disabled:opacity-40">
+            <button onClick={() => setStep(step + 1)} disabled={!canNext()} className="flex items-center gap-2 h-11 px-8 rounded-lg bg-secondary text-primary border-none font-heading font-bold text-sm hover:brightness-95 transition-all disabled:opacity-40">
               Next <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
-            <button onClick={handlePublish} disabled={loading} className="flex items-center gap-2 h-11 px-8 rounded-lg bg-[#FFE047] text-[#2B293D] border-none font-heading font-bold text-sm hover:brightness-95 transition-all disabled:opacity-50">
+            <button onClick={handlePublish} disabled={loading} className="flex items-center gap-2 h-11 px-8 rounded-lg bg-secondary text-primary border-none font-heading font-bold text-sm hover:brightness-95 transition-all disabled:opacity-50">
               {loading ? "Publishing..." : "Publish Event"}
             </button>
           )}

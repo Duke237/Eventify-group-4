@@ -38,21 +38,21 @@ const CheckoutPage = () => {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-[#2B293D] flex flex-col">
+      <div className="min-h-screen bg-background flex flex-col">
         <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
         <div className="flex-1 flex items-center justify-center p-5">
           <div className="bg-white rounded-2xl p-8 max-w-md w-full text-center shadow-2xl">
             <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-8 h-8 text-green-600" />
             </div>
-            <h1 className="font-heading font-bold text-2xl text-[#2D2C3C] mb-2">Payment Successful!</h1>
-            <p className="text-[#5A5A5A] text-sm mb-2">Your tickets for <strong>{state?.eventTitle}</strong> have been confirmed.</p>
-            <p className="text-xs text-[#A9A9A9] mb-6">Transaction ID: TXN-{Date.now().toString(36).toUpperCase()}</p>
+            <h1 className="font-heading font-bold text-2xl text-foreground mb-2">Payment Successful!</h1>
+            <p className="text-muted-foreground text-sm mb-2">Your tickets for <strong>{state?.eventTitle}</strong> have been confirmed.</p>
+            <p className="text-xs text-muted-foreground mb-6">Transaction ID: TXN-{Date.now().toString(36).toUpperCase()}</p>
             <div className="flex flex-col gap-2">
-              <button onClick={() => navigate("/my-tickets")} className="w-full h-11 bg-[#FFE047] text-[#2B293D] border-none rounded-xl font-heading font-bold text-sm hover:brightness-95 transition-all">
+              <button onClick={() => navigate("/my-tickets")} className="w-full h-11 bg-secondary text-primary border-none rounded-xl font-heading font-bold text-sm hover:brightness-95 transition-all">
                 View My Tickets
               </button>
-              <button onClick={() => navigate("/")} className="w-full h-11 bg-transparent border border-gray-200 text-[#2D2C3C] rounded-xl font-heading font-semibold text-sm hover:bg-gray-50 transition-colors">
+              <button onClick={() => navigate("/")} className="w-full h-11 bg-transparent border border-gray-200 text-foreground rounded-xl font-heading font-semibold text-sm hover:bg-gray-50 transition-colors">
                 Back to Events
               </button>
             </div>
@@ -63,25 +63,25 @@ const CheckoutPage = () => {
     );
   }
 
-  const inputCls = "w-full h-11 bg-[#3D3B55] border border-[#4a4862] rounded-lg px-4 text-sm text-white outline-none focus:border-[#FFE047] transition-colors placeholder:text-[#A9A9A9]";
+  const inputCls = "w-full h-11 bg-muted border border-border rounded-lg px-4 text-sm text-foreground outline-none focus:border-secondary transition-colors placeholder:text-muted-foreground";
 
   return (
-    <div className="min-h-screen bg-[#2B293D] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
 
       <div className="flex-1 max-w-5xl mx-auto w-full px-5 py-10">
-        <Link to="/" className="inline-flex items-center gap-2 text-[#A9A9A9] hover:text-white text-sm font-heading mb-6">
+        <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground text-sm font-heading mb-6">
           <ArrowLeft className="w-4 h-4" /> Back
         </Link>
 
-        <h1 className="font-heading font-bold text-2xl text-white mb-8">Checkout</h1>
+        <h1 className="font-heading font-bold text-2xl text-foreground mb-8">Checkout</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8">
           {/* Form */}
           <form onSubmit={handlePurchase} className="flex flex-col gap-6">
             {/* Contact */}
             <div>
-              <h2 className="font-heading font-semibold text-white text-base mb-4">Contact Information</h2>
+              <h2 className="font-heading font-semibold text-foreground text-base mb-4">Contact Information</h2>
               <div className="flex flex-col gap-3">
                 <input value={fullName} onChange={(e) => setFullName(e.target.value)} required placeholder="Full Name" className={inputCls} />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -93,8 +93,8 @@ const CheckoutPage = () => {
 
             {/* Payment */}
             <div>
-              <h2 className="font-heading font-semibold text-white text-base mb-4 flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-[#FFE047]" /> Payment Details
+              <h2 className="font-heading font-semibold text-foreground text-base mb-4 flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-secondary" /> Payment Details
               </h2>
               <div className="flex flex-col gap-3">
                 <input value={cardNumber} onChange={(e) => setCardNumber(formatCard(e.target.value))} required placeholder="Card Number" maxLength={19} className={inputCls} />
@@ -105,41 +105,41 @@ const CheckoutPage = () => {
               </div>
             </div>
 
-            <button type="submit" disabled={processing} className="w-full h-12 bg-[#FFE047] text-[#2B293D] border-none rounded-xl font-heading font-bold text-sm hover:brightness-95 transition-all disabled:opacity-50 flex items-center justify-center gap-2">
+            <button type="submit" disabled={processing} className="w-full h-12 bg-secondary text-primary border-none rounded-xl font-heading font-bold text-sm hover:brightness-95 transition-all disabled:opacity-50 flex items-center justify-center gap-2">
               {processing ? "Processing..." : `Complete Purchase — $${total.toFixed(2)}`}
             </button>
 
-            <div className="flex items-center justify-center gap-4 text-[#A9A9A9]">
+            <div className="flex items-center justify-center gap-4 text-muted-foreground">
               <div className="flex items-center gap-1.5 text-xs"><Lock className="w-3.5 h-3.5" /> SSL Secured</div>
               <div className="flex items-center gap-1.5 text-xs"><ShieldCheck className="w-3.5 h-3.5" /> PCI Compliant</div>
             </div>
           </form>
 
           {/* Order Summary Sidebar */}
-          <div className="bg-[#3D3B55] rounded-2xl p-6 h-fit lg:sticky lg:top-24">
-            <h3 className="font-heading font-bold text-white text-base mb-1">Order Summary</h3>
-            <p className="text-xs text-[#A9A9A9] mb-4">{state?.eventTitle}</p>
+          <div className="bg-muted rounded-2xl p-6 h-fit lg:sticky lg:top-24">
+            <h3 className="font-heading font-bold text-foreground text-base mb-1">Order Summary</h3>
+            <p className="text-xs text-muted-foreground mb-4">{state?.eventTitle}</p>
 
             <div className="flex flex-col gap-2 mb-4">
               {selections.map((s, i) => (
                 <div key={i} className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-2 text-white">
-                    <Ticket className="w-3.5 h-3.5 text-[#FFE047]" />
+                  <div className="flex items-center gap-2 text-foreground">
+                    <Ticket className="w-3.5 h-3.5 text-secondary" />
                     <span>{s.tier.name} × {s.qty}</span>
                   </div>
-                  <span className="text-white font-heading font-semibold">${(s.tier.price * s.qty).toFixed(2)}</span>
+                  <span className="text-foreground font-heading font-semibold">${(s.tier.price * s.qty).toFixed(2)}</span>
                 </div>
               ))}
             </div>
 
-            <div className="border-t border-[#4a4862] pt-3 flex flex-col gap-1.5 text-sm">
-              <div className="flex justify-between text-[#A9A9A9]">
+            <div className="border-t border-border pt-3 flex flex-col gap-1.5 text-sm">
+              <div className="flex justify-between text-muted-foreground">
                 <span>Subtotal</span><span>${subtotal.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-[#A9A9A9]">
+              <div className="flex justify-between text-muted-foreground">
                 <span>Service fee</span><span>${fee.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between font-heading font-bold text-lg text-white pt-2 border-t border-[#4a4862] mt-1">
+              <div className="flex justify-between font-heading font-bold text-lg text-foreground pt-2 border-t border-border mt-1">
                 <span>Total</span><span>${total.toFixed(2)}</span>
               </div>
             </div>
