@@ -199,9 +199,9 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
           ))}
           {user ? (
             <>
-              <button onClick={() => { onCreateEvent(); setMenuOpen(false); }} className="text-left text-primary-foreground/85 font-heading text-base font-medium py-3 border-b border-primary-foreground/5 bg-transparent border-x-0 border-t-0">
+              <Link to="/create-event" className="text-primary-foreground/85 font-heading text-base font-medium py-3 border-b border-primary-foreground/5" onClick={() => setMenuOpen(false)}>
                 Create Event
-              </button>
+              </Link>
               {isAdmin && (
                 <Link to="/admin" className="text-primary-foreground/85 font-heading text-base font-medium py-3 border-b border-primary-foreground/5 flex items-center gap-2" onClick={() => setMenuOpen(false)}>
                   <Shield className="w-4 h-4" /> Admin Panel
