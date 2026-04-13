@@ -27,7 +27,7 @@ const MyTickets = () => {
   }, [user]);
 
   return (
-    <div className="min-h-screen bg-[#2B293D] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
       <div className="flex-1 max-w-3xl mx-auto w-full px-5 py-10">
         <h1 className="font-heading font-bold text-2xl text-white mb-6 flex items-center gap-2">

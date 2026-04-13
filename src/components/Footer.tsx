@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
-import eventifyLogo from "@/assets/eventify-logo.png";
+import { eventifyLogoSrc } from "@/assets/logo";
 
 const footerLinks = {
   categories: [

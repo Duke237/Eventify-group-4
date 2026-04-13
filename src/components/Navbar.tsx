@@ -3,6 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Plus, User, LogOut, Menu, X, Shield, Ticket, Heart, Settings, ChevronDown, Bell } from "lucide-react";
+import { eventifyLogoSrc } from "@/assets/logo";
 
 interface NavbarProps {
   onOpenAuth: (mode: "login" | "signup") => void;
@@ -51,17 +52,8 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
   return (
     <nav className="sticky top-0 z-50 bg-primary h-[72px] flex items-center px-4 md:px-10">
       {/* Logo with ticket icon */}
-      <Link to="/" className="flex items-center gap-1.5 mr-6 flex-shrink-0">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" className="flex-shrink-0">
-          <rect x="2" y="6" width="28" height="20" rx="3" fill="hsl(var(--secondary))" />
-          <rect x="5" y="9" width="22" height="14" rx="2" fill="hsl(var(--primary))" />
-          <circle cx="10" cy="16" r="2" fill="hsl(var(--secondary))" />
-          <rect x="14" y="13" width="10" height="2" rx="1" fill="hsl(var(--secondary))" />
-          <rect x="14" y="17" width="7" height="2" rx="1" fill="hsl(var(--secondary))" opacity="0.6" />
-          <line x1="12" y1="6" x2="12" y2="10" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="1 1" />
-          <line x1="12" y1="22" x2="12" y2="26" stroke="hsl(var(--primary))" strokeWidth="2" strokeDasharray="1 1" />
-        </svg>
-        <span className="font-display text-secondary text-[22px] leading-none">Eventify</span>
+      <Link to="/" className="flex items-center gap-2.5 mr-6 flex-shrink-0">
+        <img src={eventifyLogoSrc} alt="Eventify logo" className="h-[38px] w-auto block" />
       </Link>
 
       {/* Center nav links — desktop */}
@@ -72,7 +64,7 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
             <Link
               key={link.label}
               to={link.path}
-              className={`relative text-primary-foreground/80 font-heading text-sm font-medium px-4 py-5 hover:text-primary-foreground transition-colors ${
+              className={`relative text-primary-foreground/80 font-heading text-sm font-medium px-4 py-5 hover:text-secondary transition-colors ${
                 isActive ? "text-primary-foreground font-semibold" : ""
               }`}
             >

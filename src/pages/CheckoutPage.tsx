@@ -38,7 +38,7 @@ const CheckoutPage = () => {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-[#2B293D] flex flex-col">
+      <div className="min-h-screen bg-background flex flex-col">
         <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
         <div className="flex-1 flex items-center justify-center p-5">
           <div className="bg-white rounded-2xl p-8 max-w-md w-full text-center shadow-2xl">
@@ -66,7 +66,7 @@ const CheckoutPage = () => {
   const inputCls = "w-full h-11 bg-[#3D3B55] border border-[#4a4862] rounded-lg px-4 text-sm text-white outline-none focus:border-[#FFE047] transition-colors placeholder:text-[#A9A9A9]";
 
   return (
-    <div className="min-h-screen bg-[#2B293D] flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
 
       <div className="flex-1 max-w-5xl mx-auto w-full px-5 py-10">
