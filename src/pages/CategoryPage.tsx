@@ -32,14 +32,14 @@ const CategoryPage = () => {
       <Navbar onOpenAuth={() => {}} onCreateEvent={() => {}} />
 
       {/* Banner */}
-      <div className="bg-[#2B293D] py-10 px-5">
+      <div className="bg-primary py-10 px-5">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-center gap-2 text-sm text-[#A9A9A9] mb-3 font-heading">
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3 font-heading">
+            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-white">{category?.name || "Category"}</span>
+            <span className="text-foreground">{category?.name || "Category"}</span>
           </div>
-          <h1 className="font-heading font-bold text-3xl text-white">{category?.name || "Events"}</h1>
+          <h1 className="font-heading font-bold text-3xl text-foreground">{category?.name || "Events"}</h1>
         </div>
       </div>
 
@@ -50,8 +50,8 @@ const CategoryPage = () => {
           </div>
         ) : events.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-[#5A5A5A] font-heading mb-4 text-lg">No events in this category yet</p>
-            <Link to="/" className="inline-flex h-10 px-6 items-center bg-[#FFE047] text-[#2B293D] rounded-lg font-heading font-bold text-sm hover:brightness-95 transition-all">
+            <p className="text-muted-foreground font-heading mb-4 text-lg">No events in this category yet</p>
+            <Link to="/" className="inline-flex h-10 px-6 items-center bg-secondary text-primary rounded-lg font-heading font-bold text-sm hover:brightness-95 transition-all">
               Browse All Events
             </Link>
           </div>
