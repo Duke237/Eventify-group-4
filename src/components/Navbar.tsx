@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAdminCheck } from "@/hooks/useAdminCheck";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Plus, User, LogOut, Menu, X, Shield, Ticket, Heart, Settings, ChevronDown } from "lucide-react";
+import { Plus, User, LogOut, Menu, X, Shield, Ticket, Heart, Settings, ChevronDown, Bell } from "lucide-react";
 
 interface NavbarProps {
   onOpenAuth: (mode: "login" | "signup") => void;
@@ -89,21 +89,21 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
       {user ? (
         <div className="hidden md:flex items-center gap-3 ml-auto">
           <button
-            onClick={onCreateEvent}
+            onClick={() => navigate("/create-event")}
             className="text-primary-foreground/80 font-heading text-sm font-medium bg-transparent border-none hover:text-primary-foreground transition-colors px-3 py-2"
           >
             Create Event
           </button>
 
           {/* Icon buttons */}
-          <button className="flex flex-col items-center gap-0.5 bg-transparent border-none text-primary-foreground/50 hover:text-primary-foreground/80 transition-colors px-2 py-1">
+          <Link to="/my-tickets" className="flex flex-col items-center gap-0.5 text-primary-foreground/50 hover:text-primary-foreground/80 transition-colors px-2 py-1">
             <Ticket className="w-5 h-5" />
             <span className="text-[10px] font-heading">Tickets</span>
-          </button>
-          <button className="flex flex-col items-center gap-0.5 bg-transparent border-none text-primary-foreground/50 hover:text-primary-foreground/80 transition-colors px-2 py-1">
-            <Heart className="w-5 h-5" />
-            <span className="text-[10px] font-heading">Interested</span>
-          </button>
+          </Link>
+          <Link to="/notifications" className="flex flex-col items-center gap-0.5 text-primary-foreground/50 hover:text-primary-foreground/80 transition-colors px-2 py-1">
+            <Bell className="w-5 h-5" />
+            <span className="text-[10px] font-heading">Alerts</span>
+          </Link>
 
           {/* Profile dropdown */}
           <div className="relative" ref={ddRef}>
@@ -125,16 +125,16 @@ const Navbar = ({ onOpenAuth, onCreateEvent }: NavbarProps) => {
                 <div className="px-4 py-2.5 border-b border-border">
                   <p className="text-sm font-heading font-bold text-card-foreground">{profile?.full_name || "User"}</p>
                 </div>
-                <Link to="/" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
+                <Link to="/profile" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
                   <User className="w-4 h-4 text-muted-foreground" /> My Profile
                 </Link>
-                <Link to="/" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
+                <Link to="/my-tickets" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
                   <Ticket className="w-4 h-4 text-muted-foreground" /> My Tickets
                 </Link>
-                <Link to="/" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
-                  <Heart className="w-4 h-4 text-muted-foreground" /> Interested Events
+                <Link to="/notifications" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
+                  <Bell className="w-4 h-4 text-muted-foreground" /> Notifications
                 </Link>
-                <Link to="/" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
+                <Link to="/profile" onClick={() => setProfileDd(false)} className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-heading text-card-foreground hover:bg-muted transition-colors">
                   <Settings className="w-4 h-4 text-muted-foreground" /> Account Settings
                 </Link>
                 {isAdmin && (
