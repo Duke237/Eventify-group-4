@@ -11,6 +11,12 @@ import DownloadApp from "./pages/DownloadApp.tsx";
 import ResetPassword from "./pages/ResetPassword.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AdminDashboard from "./pages/AdminDashboard.tsx";
+import CheckoutPage from "./pages/CheckoutPage.tsx";
+import CreateEvent from "./pages/CreateEvent.tsx";
+import MyTickets from "./pages/MyTickets.tsx";
+import UserProfile from "./pages/UserProfile.tsx";
+import Notifications from "./pages/Notifications.tsx";
+import CategoryPage from "./pages/CategoryPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +34,12 @@ const App = () => (
             <Route path="/download/:platform" element={<DownloadApp />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/create-event" element={<CreateEvent />} />
+            <Route path="/my-tickets" element={<MyTickets />} />
+            <Route path="/profile" element={<UserProfile />} />
+            <Route path="/notifications" element={<Notifications />} />
+            <Route path="/category/:categoryId" element={<CategoryPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
